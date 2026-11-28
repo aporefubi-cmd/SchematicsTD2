@@ -56,9 +56,9 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .fin{margin-top:14px;background:var(--accsoft);border:1px solid var(--acc);border-radius:10px;padding:12px 14px}
 .fin .lbl{color:var(--acc)}.fin div.v{font-weight:700;font-size:16px;margin-top:2px}
 .card .top{align-items:center}
-.ck{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;border:2px solid var(--line);border-radius:6px;font-size:13px;font-weight:700;line-height:1;color:transparent;flex:none;cursor:pointer}
-.ck:hover{border-color:var(--add)}
-.ck.on{background:var(--add);border-color:var(--add);color:#fff}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;border:2px solid var(--line);border-radius:6px;font-size:13px;font-weight:700;line-height:1;color:transparent;flex:none;cursor:pointer}
+.chk:hover{border-color:var(--add)}
+.chk.on{background:var(--add);border-color:var(--add);color:#fff}
 .card.done{border-left-color:var(--add)}
 .card.done .nm{opacity:.75}
 .src{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute)}
@@ -200,12 +200,12 @@ if(q&&!(r[0]+" "+r[2]+" "+r[4].join(" ")).toLowerCase().includes(q))return false
 return true});
 const srcH=r=>r[5]&&r[5].length?`<div class="src"><div class="sl">Drop source</div>${r[5].map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>`:"";
 const cardH=r=>`<button class="card${st.sel.has(r[0])?" sel":""}${dn2.has(r[0])?" done":""}" data-n="${r[0]}">
-<div class="top"><span style="display:flex;align-items:center"><span class="ck${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span><span class="xp">${pl(r[1])}</span></div>
+<div class="top"><span style="display:flex;align-items:center"><span class="chk${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span><span class="xp">${pl(r[1])}</span></div>
 <div class="meta">${r[2]} · ${r[3]}</div>${r[4].map(slotHtml2).join("")}${srcH(r)}</button>`;
 const isG=r=>r[2]===st.c||r[2]==="Any";
 const gen=st.s==="all"?[]:rows.filter(isG),spec=st.s==="all"?rows:rows.filter(r=>!isG(r));
 $("grid").innerHTML=(spec.map(cardH).join("")+(gen.length?`<div class="sec">Works on any ${st.c}</div>`+gen.map(cardH).join(""):""))||'<div class="empty">Nothing matches.</div>';
-document.querySelectorAll(".ck").forEach(k=>k.onclick=e=>{e.stopPropagation();const n=k.dataset.d;dn2.has(n)?dn2.delete(n):dn2.add(n);saveDone();render()});
+document.querySelectorAll(".chk").forEach(k=>k.onclick=e=>{e.stopPropagation();const n=k.dataset.d;dn2.has(n)?dn2.delete(n):dn2.add(n);saveDone();render()});
 const got=D.filter(r=>dn2.has(r[0])).length;
 $("totTxt").textContent=got+" / "+D.length+" ("+Math.round(got/D.length*100)+"%)";$("totBar").style.width=(got/D.length*100)+"%";
 document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const n=c.dataset.n;st.sel.has(n)?st.sel.delete(n):st.sel.add(n);save();render()});
@@ -265,7 +265,7 @@ if(subs)tChips($("ts"),[["all","All"],...subs.map(v=>[v,subLbl(tst.t,v)])],"s");
 tChips($("td"),[["all","All"],["miss","Missing"],["got","Collected"]],"d");
 const q=tst.q.toLowerCase();
 const rows=TALL.filter(r=>(tst.d==="all"||(tst.d==="miss")!==tDone.has(r.k))&&(tst.t==="all"||r.kind===tst.t)&&(tst.s==="all"||r.sub===tst.s)&&(!q||r.n.toLowerCase().includes(q)));
-const card=r=>`<button class="card${tDone.has(r.k)?" done":""}" data-k="${r.k}"><div class="top"><span style="display:flex;align-items:center"><span class="ck${tDone.has(r.k)?" on":""}">✓</span><span class="nm">${r.n.toUpperCase()}</span></span></div><div class="meta">${r.kind==="Weapon"?"Weapon":"Brand"} · ${subLbl(r.kind,r.sub)}</div></button>`;
+const card=r=>`<button class="card${tDone.has(r.k)?" done":""}" data-k="${r.k}"><div class="top"><span style="display:flex;align-items:center"><span class="chk${tDone.has(r.k)?" on":""}">✓</span><span class="nm">${r.n.toUpperCase()}</span></span></div><div class="meta">${r.kind==="Weapon"?"Weapon":"Brand"} · ${subLbl(r.kind,r.sub)}</div></button>`;
 let html="",last="";
 rows.forEach(r=>{const h=r.kind+"|"+r.sub;if(h!==last){last=h;const c=rows.filter(x=>x.kind===r.kind&&x.sub===r.sub);
 html+=`<div class="sec">${r.kind==="Weapon"?"Weapon":"Brand gear"} · ${subLbl(r.kind,r.sub)} <span style="float:right">${c.filter(x=>tDone.has(x.k)).length} / ${c.length}</span></div>`}
