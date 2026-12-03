@@ -61,7 +61,11 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .chk.on{background:var(--add);border-color:var(--add);color:#fff}
 .card.done{border-left-color:var(--add)}
 .card.done .nm{opacity:.75}
-.src{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px 28px}
+.pill{font-size:11px;line-height:1;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ex{background:var(--accsoft);border-color:transparent;color:var(--acc);font-weight:700}
+.card .nm{font-size:15px}
+.src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute)}
 .src .sl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
 .src div.r{display:flex;justify-content:space-between;gap:8px}.src b{color:var(--ink);font-weight:600;white-space:nowrap}
 .tot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -202,8 +206,8 @@ if(q&&!(r[0]+" "+r[2]+" "+r[4].join(" ")).toLowerCase().includes(q))return false
 return true});
 const srcH=r=>r[5]&&r[5].length?`<div class="src"><div class="sl">Drop source</div>${r[5].map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>`:"";
 const cardH=r=>`<button class="card${st.sel.has(r[0])?" sel":""}${dn2.has(r[0])?" done":""}" data-n="${r[0]}">
-<div class="top"><span style="display:flex;align-items:center"><span class="chk${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span><span class="xp">${pl(r[1])} · EXP ${r[6]}</span></div>
-<div class="meta">${r[2]} · ${r[3]}</div>${r[4].map(slotHtml2).join("")}${srcH(r)}</button>`;
+<div class="top"><span style="display:flex;align-items:center"><span class="chk${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span></div>
+<div class="meta" style="margin:2px 0 6px 28px">${r[2]} · ${r[3]}</div><div class="pills"><span class="pill">${pl(r[1])}</span><span class="pill ex">EXP ${r[6]}</span></div>${r[4].map(slotHtml2).join("")}${srcH(r)}</button>`;
 const isG=r=>r[2]===st.c||r[2]==="Any";
 const gen=st.s==="all"?[]:rows.filter(isG),spec=st.s==="all"?rows:rows.filter(r=>!isG(r));
 $("grid").innerHTML=(spec.map(cardH).join("")+(gen.length?`<div class="sec">Works on any ${st.c}</div>`+gen.map(cardH).join(""):""))||'<div class="empty">Nothing matches.</div>';
