@@ -85,6 +85,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 <div class="bar"><span class="lbl">Cache Pool</span><div class="grp" id="fx"></div></div>
 <div class="bar"><span class="lbl">Category</span><div class="grp" id="fc"></div></div>
 <div class="bar" id="rowS" style="display:none"><span class="lbl">Type</span><div class="grp" id="fs"></div></div>
+<div class="bar"><span class="lbl">Expertise</span><div class="grp" id="fe"></div></div>
 <div class="bar"><span class="lbl">Status</span><div class="grp" id="fd"></div></div>
 <div class="grid" id="grid"></div>
 </main>
@@ -109,66 +110,66 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 </div>
 <script>
 const D=[
-["PATCH JOB","StarterGear","Brand","RECAL",["REPLACE 15% SKILL REPAIR"],[["Cache: Starter Pack Gear","20%"]]],
-["SHELTER","StarterGear","Brand","RECAL",["REPLACE 7.5 HAZPRO"],[["Cache: Starter Pack Gear","20%"]]],
-["PAYOUT","StarterGear","Gear Set","RECAL",["REPLACE 9 CHD"],[["Cache: Starter Pack Gear","20%"]]],
-["BOXCARS","StarterGear","Gear Set","RECAL",["REPLACE 4.5 CHC"],[["Cache: Starter Pack Gear","20%"]]],
-["VOUCHSAFE","StarterGear","Gear Set","RECAL",["REPLACE 7.5 HAZPRO"],[["Cache: Starter Pack Gear","20%"]]],
-["SPITFIRE","StarterWeapons","Weapon","ADD",["ADD 2.5% ROF"],[["Cache: Starter Pack Weapon","25%"]]],
-["ROCKSTEADY","StarterWeapons","Weapon","OPTIMIZATION",["VALUE = 70%","VALUE = 70%"],[["Cache: Starter Pack Weapon","25%"]]],
-["SNIPE HUNT","StarterWeapons","Weapon","RECAL",["REPLACE 7.5 CHD"],[["Cache: Starter Pack Weapon","25%"]]],
-["BIRDER","StarterWeapons","Weapon","RECAL",["REPLACE 7.2 CHC"],[["Cache: Starter Pack Weapon","25%"]]],
-["JACKPOT","AdvancedGear","Brand","RECAL",["REPLACE 13.5 CHD","REPLACE 6.8% CHC"],[["Cache: Advanced Gear","7.69%"]]],
-["BLAST SHIELD","AdvancedGear","Brand","ADD",["ADD 2.6 EXP RES"],[["Cache: Advanced Gear","7.69%"]]],
-["TRIBULATION","AdvancedGear","Brand","ADD",["ADD 2.6 STATUS"],[["Cache: Advanced Gear","7.69%"]]],
-["BLACKJACK","AdvancedGear","Gear Set","ADD",["ADD 2.6 CHD"],[["Cache: Advanced Gear","7.69%"]]],
-["VIGOR","AdvancedGear","Gear Set","ADD",["ADD HEALTH 4.26K"],[["Cache: Advanced Gear","7.69%"]]],
-["BLUE COLLAR","AdvancedGear","Gear Set","RECAL+OPTI",["REPLACE 3% PFE","INCREASE VALUE 80%"],[["Cache: Advanced Gear","7.69%"]]],
-["MARGINS","AdvancedGear","Gear Set","RECAL+OPTI",["REPLACE SKILL EF 3.8","INCREASE VALUE 80%"],[["Cache: Advanced Gear","7.69%"]]],
-["RELIANT","AdvancedWeapons","Weapon","RECAL+OPTI",["REPLACE CHD TO 11.3","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]]],
-["TILT","AdvancedWeapons","Weapon","RECAL+OPTI",["REPLACE CHC TO 10.8%","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]]],
-["RIFLEMAN","AdvancedWeapons","Weapon","ADD",["ADD CHD 6.8%"],[["Cache: Advanced Weapon","7.69%"]]],
-["BUZZSAW","AdvancedWeapons","Weapon","ADD + REPLACE",["ADD 10.5% SWAP SPEED","REPLACE STATUS TO 27.0"],[["Cache: Advanced Weapon","7.69%"]]],
-["KNIGHTSFALL","AdvancedWeapons","Weapon","ADD + OPTIMIZE",["ADD 3.8% DTA","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]]],
-["EXPOSURE","AdvancedWeapons","Weapon","ADD",["ADD 6.8% DTOC"],[["Cache: Advanced Weapon","7.69%"]]],
-["CORNUCOPIA","Experimental_B","Weapon","ADD + REPLACE",["ADD 5% ROF","REPLACE MAG SIZE 11%"],[["Cache: Experimental Group B","9.09%"]]],
-["BRAINCASE","Experimental_A","Weapon","ADD",["ADD HSD 9%","ADD HSD 9%"],[["Cache: Experimental Group A","9.09%"]]],
-["ELEGANCE","Experimental_A","Weapon","ADD",["ADD WH 8%","ADD MAG SIZE 11%"],[["Cache: Experimental Group A","9.09%"]]],
-["AFFILICTION","Experimental_B","Weapon","ADD",["ADD 9% STATUS","ADD 9% SE"],[["Cache: Experimental Group B","9.09%"]]],
-["CASTIGATION","Experimental_A","Weapon","ADD+REPLACE+OPTIMIZE",["ADD 5% DTA","REPLACE DTOC 11.3%","VALUE = 100"],[["Cache: Experimental Group A","9.09%"],["Guardian: Hollow","30%"]]],
-["WORKING CLASS","Experimental_A","Brand","RECAL",["REPLACE 4% PFE","REPLACE 15 HAZPRO"],[["Cache: Experimental Group A","9.09%"]]],
-["SUPERCHARGE","Experimental_B","Gear Set","ADD",["ADD 3.5 SKILL DAMAGE"],[["Cache: Experimental Group B","9.09%"]]],
-["NIMBLE","Experimental_B","Gear Set","RECAL",["REPLACE WH 12%","REPLACE HSD 15%"],[["Cache: Experimental Group B","9.09%"]]],
-["BACKUP","Experimental_A","Gear Set","ADD + REPLACE",["ADD 7% SKILL REP","REPLACE 5% SKILL EFFICI","VALUE = 100"],[["Cache: Experimental Group A","9.09%"],["Guardian: Rick","30%"]]],
-["APOGEE","Experimental_B","Any","OPTIMIZATION",["VALUE = 80%","VALUE = 80%","VALUE = 80%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Thorn","30%"]]],
-["BOUNTIFUL ASSAULT","AdvancedWeapons","Weapon · Assault","ADD + REPLACE",["ADD 10.5% AR DAMAGE","REPLACE MAG SIZE 14%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Tidal Basin (Legendary)","100%"]]],
-["SWIFT SUPRESSION","AdvancedWeapons","Weapon · LMG","ADD + REPLACE",["ADD 10.5% LMG DAMAGE","REPLACE RELOAD 13.5%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Manning National Zoo (Legendary)","100%"]]],
-["VIOLENT RUSH","AdvancedWeapons","Weapon · SMG","ADD + REPLACE",["ADD 10.5% SMG DAMAGE","REPLACE CHD 11.3%"],[["Cache: Advanced Weapon","7.69%"],["Completion: District Union Arena (Legendary)","100%"]]],
-["BOUNTIFUL BREACH","AdvancedWeapons","Weapon · Shotgun","ADD + REPLACE",["ADD 10.5% SHOTGUN DAMAGE","REPLACE MAG SIZE 14%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Roosevelt Island (Legendary)","100%"]]],
-["PRICKLY STING","AdvancedWeapons","Weapon · Rifle","ADD + REPLACE",["ADD 10.5% RIFLE DAMAGE","REPLACE HSD 11.3%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Capitol Building (Legendary)","100%"]]],
-["STEADY PRECISION","AdvancedWeapons","Weapon · MMR","ADD + REPLACE",["ADD 10.5% MMR DAMAGE","REPLACE STAB 13.5%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Grand Washington Hotel (Legendary)","100%"]]],
-["VAMPIRE DRAW","AdvancedWeapons","Weapon · Pistol","ADD + REPLACE",["ADD 10.5% PISTOL DAMAGE","REPLACE ARMOR ON KILL 21.3K"],[["Cache: Advanced Weapon","7.69%"],["Completion: Air & Space Museum (Legendary)","100%"]]],
-["DEFIANCE","Experimental_A","Weapon","ADD+REPLACE+OPTIMIZE",["ADD 8% PFE","REPLACE 36% HAZPRO","VALUE = 100%"],[["Cache: Experimental Group A","9.09%"],["Guardian: Mire","30%"]]],
-["BRAVE DRAW","Experimental_B","Weapon · Pistol","ADD",["ADD 8% PFE","ADD 9% HSD"],[["Cache: Experimental Group B","9.09%"]]],
-["SWIFT ASSAULT","Experimental_A","Weapon · Assault","ADD",["ADD 14% SWAP","ADD 9% HASTE"],[["Cache: Experimental Group A","9.09%"]]],
-["HEALTHY SUPRESSION","Experimental_A","Weapon · LMG","ADD",["ADD ARMOR REGEN 4.16K","ADD 9% HAZPRO"],[["Cache: Experimental Group A","9.09%"]]],
-["HAZMAT RUSH","Experimental_A","Weapon · SMG","ADD",["ADD 5% ROF","ADD 9% HAZPRO"],[["Cache: Experimental Group A","9.09%"]]],
-["REACHING BREACH","Experimental_B","Weapon · Shotgun","ADD",["ADD 11% RELOAD","ADD 28% RANGE"],[["Cache: Experimental Group B","9.09%"]]],
-["PRECISE STING","Experimental_B","Weapon · Rifle","ADD",["ADD 11% ACC","ADD 11% STAB"],[["Cache: Experimental Group B","9.09%"]]],
-["FURIOUS PRECISION","Experimental_B","Weapon · MMR","ADD",["ADD 11% ACC","ADD 5% ROF"],[["Cache: Experimental Group B","9.09%"]]],
-["LAST BASTION","AdvancedGear","Gear Set · Chest","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE INC REP 9.4%"],[["Cache: Advanced Gear","7.69%"],["Completion: Space Administration HQ (Legendary)","100%"]]],
-["DEEP POCKETS","AdvancedGear","Gear Set · Backpack","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE MAG SIZE 6%"],[["Cache: Advanced Gear","7.69%"],["Completion: Dark Hours","100%"]]],
-["BLIGHT WARD","AdvancedGear","Gear Set · Mask","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE HAZPRO 11.30%"],[["Cache: Advanced Gear","7.69%"],["Completion: Iron Horse","100%"]]],
-["STEADY GRIP","AdvancedGear","Gear Set · Gloves","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE WH 9%"],[["Cache: Advanced Gear","7.69%"],["Completion: Paradise Lost","100%"]]],
-["READY RESPONSE","AdvancedGear","Gear Set · Holster","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE SWAP 6.8%"],[["Cache: Advanced Gear","7.69%"],["Completion: Broken Rain","100%"]]],
-["TUNER","AdvancedGear","Gear Set · Kneepads","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE AUG EF 12%"],[["Cache: Advanced Gear","7.69%"],["Completion: ViewPoint Museum (Legendary)","100%"]]],
-["SAFEGUARD","Experimental_A","Brand","ADD + OPTIMIZE",["ADD 3.5 HAZPRO","VALUE = 100%"],[["Cache: Experimental Group A","9.09%"]]],
-["HARVERSTER","Experimental_B","Brand","ADD+REPLACE+OPTIMIZE",["ADD AOK 5.68K","REPLACE INC REP 12.50%","VALUE = 100%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Specter","30%"]]],
-["OPTIMIZER","Experimental_A","Brand","ADD",["ADD AUG EF 6%","ADD 3.5% CHD"],[["Cache: Experimental Group A","9.09%"]]],
-["MECHANISM","Experimental_B","Any","OPTIMIZATION",["VALUE = 100%","VALUE = 100%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Vulture","30%"]]]
+["PATCH JOB","StarterGear","Brand","RECAL",["REPLACE 15% SKILL REPAIR"],[["Cache: Starter Pack Gear","20%"]],0],
+["SHELTER","StarterGear","Brand","RECAL",["REPLACE 7.5 HAZPRO"],[["Cache: Starter Pack Gear","20%"]],0],
+["PAYOUT","StarterGear","Gear Set","RECAL",["REPLACE 9 CHD"],[["Cache: Starter Pack Gear","20%"]],0],
+["BOXCARS","StarterGear","Gear Set","RECAL",["REPLACE 4.5 CHC"],[["Cache: Starter Pack Gear","20%"]],0],
+["VOUCHSAFE","StarterGear","Gear Set","RECAL",["REPLACE 7.5 HAZPRO"],[["Cache: Starter Pack Gear","20%"]],0],
+["SPITFIRE","StarterWeapons","Weapon","ADD",["ADD 2.5% ROF"],[["Cache: Starter Pack Weapon","25%"]],0],
+["ROCKSTEADY","StarterWeapons","Weapon","OPTIMIZATION",["VALUE = 70%","VALUE = 70%"],[["Cache: Starter Pack Weapon","25%"]],0],
+["SNIPE HUNT","StarterWeapons","Weapon","RECAL",["REPLACE 7.5 CHD"],[["Cache: Starter Pack Weapon","25%"]],0],
+["BIRDER","StarterWeapons","Weapon","RECAL",["REPLACE 7.2 CHC"],[["Cache: Starter Pack Weapon","25%"]],0],
+["JACKPOT","AdvancedGear","Brand","RECAL",["REPLACE 13.5 CHD","REPLACE 6.8% CHC"],[["Cache: Advanced Gear","7.69%"]],10],
+["BLAST SHIELD","AdvancedGear","Brand","ADD",["ADD 2.6 EXP RES"],[["Cache: Advanced Gear","7.69%"]],10],
+["TRIBULATION","AdvancedGear","Brand","ADD",["ADD 2.6 STATUS"],[["Cache: Advanced Gear","7.69%"]],10],
+["BLACKJACK","AdvancedGear","Gear Set","ADD",["ADD 2.6 CHD"],[["Cache: Advanced Gear","7.69%"]],10],
+["VIGOR","AdvancedGear","Gear Set","ADD",["ADD HEALTH 4.26K"],[["Cache: Advanced Gear","7.69%"]],10],
+["BLUE COLLAR","AdvancedGear","Gear Set","RECAL+OPTI",["REPLACE 3% PFE","INCREASE VALUE 80%"],[["Cache: Advanced Gear","7.69%"]],10],
+["MARGINS","AdvancedGear","Gear Set","RECAL+OPTI",["REPLACE SKILL EF 3.8","INCREASE VALUE 80%"],[["Cache: Advanced Gear","7.69%"]],10],
+["RELIANT","AdvancedWeapons","Weapon","RECAL+OPTI",["REPLACE CHD TO 11.3","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]],10],
+["TILT","AdvancedWeapons","Weapon","RECAL+OPTI",["REPLACE CHC TO 10.8%","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]],10],
+["RIFLEMAN","AdvancedWeapons","Weapon","ADD",["ADD CHD 6.8%"],[["Cache: Advanced Weapon","7.69%"]],10],
+["BUZZSAW","AdvancedWeapons","Weapon","ADD + REPLACE",["ADD 10.5% SWAP SPEED","REPLACE STATUS TO 27.0"],[["Cache: Advanced Weapon","7.69%"]],10],
+["KNIGHTSFALL","AdvancedWeapons","Weapon","ADD + OPTIMIZE",["ADD 3.8% DTA","INCREASE VALUE 80%"],[["Cache: Advanced Weapon","7.69%"]],10],
+["EXPOSURE","AdvancedWeapons","Weapon","ADD",["ADD 6.8% DTOC"],[["Cache: Advanced Weapon","7.69%"]],10],
+["CORNUCOPIA","Experimental_B","Weapon","ADD + REPLACE",["ADD 5% ROF","REPLACE MAG SIZE 11%"],[["Cache: Experimental Group B","9.09%"]],30],
+["BRAINCASE","Experimental_A","Weapon","ADD",["ADD HSD 9%","ADD HSD 9%"],[["Cache: Experimental Group A","9.09%"]],30],
+["ELEGANCE","Experimental_A","Weapon","ADD",["ADD WH 8%","ADD MAG SIZE 11%"],[["Cache: Experimental Group A","9.09%"]],30],
+["AFFILICTION","Experimental_B","Weapon","ADD",["ADD 9% STATUS","ADD 9% SE"],[["Cache: Experimental Group B","9.09%"]],30],
+["CASTIGATION","Experimental_A","Weapon","ADD+REPLACE+OPTIMIZE",["ADD 5% DTA","REPLACE DTOC 11.3%","VALUE = 100"],[["Cache: Experimental Group A","9.09%"],["Guardian: Hollow","30%"]],30],
+["WORKING CLASS","Experimental_A","Brand","RECAL",["REPLACE 4% PFE","REPLACE 15 HAZPRO"],[["Cache: Experimental Group A","9.09%"]],30],
+["SUPERCHARGE","Experimental_B","Gear Set","ADD",["ADD 3.5 SKILL DAMAGE"],[["Cache: Experimental Group B","9.09%"]],30],
+["NIMBLE","Experimental_B","Gear Set","RECAL",["REPLACE WH 12%","REPLACE HSD 15%"],[["Cache: Experimental Group B","9.09%"]],30],
+["BACKUP","Experimental_A","Gear Set","ADD + REPLACE",["ADD 7% SKILL REP","REPLACE 5% SKILL EFFICI","VALUE = 100"],[["Cache: Experimental Group A","9.09%"],["Guardian: Rick","30%"]],30],
+["APOGEE","Experimental_B","Any","OPTIMIZATION",["VALUE = 80%","VALUE = 80%","VALUE = 80%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Thorn","30%"]],30],
+["BOUNTIFUL ASSAULT","AdvancedWeapons","Weapon · Assault","ADD + REPLACE",["ADD 10.5% AR DAMAGE","REPLACE MAG SIZE 14%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Tidal Basin (Legendary)","100%"]],10],
+["SWIFT SUPRESSION","AdvancedWeapons","Weapon · LMG","ADD + REPLACE",["ADD 10.5% LMG DAMAGE","REPLACE RELOAD 13.5%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Manning National Zoo (Legendary)","100%"]],10],
+["VIOLENT RUSH","AdvancedWeapons","Weapon · SMG","ADD + REPLACE",["ADD 10.5% SMG DAMAGE","REPLACE CHD 11.3%"],[["Cache: Advanced Weapon","7.69%"],["Completion: District Union Arena (Legendary)","100%"]],10],
+["BOUNTIFUL BREACH","AdvancedWeapons","Weapon · Shotgun","ADD + REPLACE",["ADD 10.5% SHOTGUN DAMAGE","REPLACE MAG SIZE 14%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Roosevelt Island (Legendary)","100%"]],10],
+["PRICKLY STING","AdvancedWeapons","Weapon · Rifle","ADD + REPLACE",["ADD 10.5% RIFLE DAMAGE","REPLACE HSD 11.3%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Capitol Building (Legendary)","100%"]],10],
+["STEADY PRECISION","AdvancedWeapons","Weapon · MMR","ADD + REPLACE",["ADD 10.5% MMR DAMAGE","REPLACE STAB 13.5%"],[["Cache: Advanced Weapon","7.69%"],["Completion: Grand Washington Hotel (Legendary)","100%"]],10],
+["VAMPIRE DRAW","AdvancedWeapons","Weapon · Pistol","ADD + REPLACE",["ADD 10.5% PISTOL DAMAGE","REPLACE ARMOR ON KILL 21.3K"],[["Cache: Advanced Weapon","7.69%"],["Completion: Air & Space Museum (Legendary)","100%"]],10],
+["DEFIANCE","Experimental_A","Weapon","ADD+REPLACE+OPTIMIZE",["ADD 8% PFE","REPLACE 36% HAZPRO","VALUE = 100%"],[["Cache: Experimental Group A","9.09%"],["Guardian: Mire","30%"]],30],
+["BRAVE DRAW","Experimental_B","Weapon · Pistol","ADD",["ADD 8% PFE","ADD 9% HSD"],[["Cache: Experimental Group B","9.09%"]],30],
+["SWIFT ASSAULT","Experimental_A","Weapon · Assault","ADD",["ADD 14% SWAP","ADD 9% HASTE"],[["Cache: Experimental Group A","9.09%"]],30],
+["HEALTHY SUPRESSION","Experimental_A","Weapon · LMG","ADD",["ADD ARMOR REGEN 4.16K","ADD 9% HAZPRO"],[["Cache: Experimental Group A","9.09%"]],30],
+["HAZMAT RUSH","Experimental_A","Weapon · SMG","ADD",["ADD 5% ROF","ADD 9% HAZPRO"],[["Cache: Experimental Group A","9.09%"]],30],
+["REACHING BREACH","Experimental_B","Weapon · Shotgun","ADD",["ADD 11% RELOAD","ADD 28% RANGE"],[["Cache: Experimental Group B","9.09%"]],30],
+["PRECISE STING","Experimental_B","Weapon · Rifle","ADD",["ADD 11% ACC","ADD 11% STAB"],[["Cache: Experimental Group B","9.09%"]],30],
+["FURIOUS PRECISION","Experimental_B","Weapon · MMR","ADD",["ADD 11% ACC","ADD 5% ROF"],[["Cache: Experimental Group B","9.09%"]],30],
+["LAST BASTION","AdvancedGear","Gear Set · Chest","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE INC REP 9.4%"],[["Cache: Advanced Gear","7.69%"],["Completion: Space Administration HQ (Legendary)","100%"]],10],
+["DEEP POCKETS","AdvancedGear","Gear Set · Backpack","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE MAG SIZE 6%"],[["Cache: Advanced Gear","7.69%"],["Completion: Dark Hours","100%"]],10],
+["BLIGHT WARD","AdvancedGear","Gear Set · Mask","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE HAZPRO 11.30%"],[["Cache: Advanced Gear","7.69%"],["Completion: Iron Horse","100%"]],10],
+["STEADY GRIP","AdvancedGear","Gear Set · Gloves","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE WH 9%"],[["Cache: Advanced Gear","7.69%"],["Completion: Paradise Lost","100%"]],10],
+["READY RESPONSE","AdvancedGear","Gear Set · Holster","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE SWAP 6.8%"],[["Cache: Advanced Gear","7.69%"],["Completion: Broken Rain","100%"]],10],
+["TUNER","AdvancedGear","Gear Set · Kneepads","ADD + REPLACE",["ADD ARMOR 38.25K","REPLACE AUG EF 12%"],[["Cache: Advanced Gear","7.69%"],["Completion: ViewPoint Museum (Legendary)","100%"]],10],
+["SAFEGUARD","Experimental_A","Brand","ADD + OPTIMIZE",["ADD 3.5 HAZPRO","VALUE = 100%"],[["Cache: Experimental Group A","9.09%"]],30],
+["HARVERSTER","Experimental_B","Brand","ADD+REPLACE+OPTIMIZE",["ADD AOK 5.68K","REPLACE INC REP 12.50%","VALUE = 100%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Specter","30%"]],30],
+["OPTIMIZER","Experimental_A","Brand","ADD",["ADD AUG EF 6%","ADD 3.5% CHD"],[["Cache: Experimental Group A","9.09%"]],30],
+["MECHANISM","Experimental_B","Any","OPTIMIZATION",["VALUE = 100%","VALUE = 100%"],[["Cache: Experimental Group B","9.09%"],["Guardian: Vulture","30%"]],30]
 ];
 const $=id=>document.getElementById(id);
-const st={q:"",x:"all",c:"all",s:"all",d:"all",sel:new Set()};
+const st={q:"",x:"all",c:"all",s:"all",d:"all",e:"all",sel:new Set()};
 try{const s=JSON.parse(localStorage.getItem("rbm")||"[]");s.forEach(n=>st.sel.add(n))}catch(e){}
 const dn2=new Set();
 try{JSON.parse(localStorage.getItem("rbmDone")||"[]").forEach(n=>dn2.add(n))}catch(e){}
@@ -185,11 +186,12 @@ const tagLbl={ADD:"ADD",REP:"REPL",OPT:"OPT"};
 const slotHtml=s=>`<div class="slot"><span class="tag ${tag(s)}">${tagLbl[tag(s)]}</span>${s.replace(/^(ADD|REPLACE|INCREASE)\s*/,"")}</div>`;
 const slotHtml2=s=>s.startsWith("VALUE")||s.startsWith("INCREASE")?`<div class="slot"><span class="tag OPT">OPT</span>${s}</div>`:slotHtml(s);
 function render(){
-chips($("fx"),XS,"x");chips($("fc"),CS,"c");chips($("fd"),[["all","All"],["miss","Missing"],["got","Collected"]],"d");
+chips($("fx"),XS,"x");chips($("fc"),CS,"c");chips($("fe"),[["all","All"],["0","Level 0"],["10","Level 10"],["30","Level 30"]],"e");chips($("fd"),[["all","All"],["miss","Missing"],["got","Collected"]],"d");
 const subs=st.c==="Weapon"?["Assault","LMG","SMG","Shotgun","Rifle","MMR","Pistol"]:st.c==="Gear Set"?["Chest","Backpack","Mask","Gloves","Holster","Kneepads"]:null;
 $("rowS").style.display=subs?"":"none";if(subs)chips($("fs"),["all",...subs],"s");
 const q=st.q.toLowerCase();
 const rows=D.filter(r=>{
+if(st.e!=="all"&&String(r[6])!==st.e)return false;
 if(st.d==="miss"&&dn2.has(r[0]))return false;
 if(st.d==="got"&&!dn2.has(r[0]))return false;
 if(st.x==="none"&&r[1]!==null)return false;
@@ -200,7 +202,7 @@ if(q&&!(r[0]+" "+r[2]+" "+r[4].join(" ")).toLowerCase().includes(q))return false
 return true});
 const srcH=r=>r[5]&&r[5].length?`<div class="src"><div class="sl">Drop source</div>${r[5].map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>`:"";
 const cardH=r=>`<button class="card${st.sel.has(r[0])?" sel":""}${dn2.has(r[0])?" done":""}" data-n="${r[0]}">
-<div class="top"><span style="display:flex;align-items:center"><span class="chk${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span><span class="xp">${pl(r[1])}</span></div>
+<div class="top"><span style="display:flex;align-items:center"><span class="chk${dn2.has(r[0])?" on":""}" role="checkbox" aria-checked="${dn2.has(r[0])}" title="Mark as collected" data-d="${r[0]}">✓</span><span class="nm">${r[0]}</span></span><span class="xp">${pl(r[1])} · EXP ${r[6]}</span></div>
 <div class="meta">${r[2]} · ${r[3]}</div>${r[4].map(slotHtml2).join("")}${srcH(r)}</button>`;
 const isG=r=>r[2]===st.c||r[2]==="Any";
 const gen=st.s==="all"?[]:rows.filter(isG),spec=st.s==="all"?rows:rows.filter(r=>!isG(r));
