@@ -37,7 +37,7 @@ h1{margin:0;font-size:22px;letter-spacing:.04em;text-transform:uppercase}h1 span
 input[type=search]{flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-left:var(--edgew,4px) solid var(--edge,var(--acc));border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
-.card:hover{border-color:var(--acc)}.card.sel{background:var(--accsoft);outline:2px solid var(--acc)}
+.card:hover{border-color:var(--hl,var(--acc))}.card.sel{background:var(--accsoft);background:color-mix(in srgb,var(--hl,var(--acc)) 14%,var(--card));outline:2px solid var(--hl,var(--acc))}
 .sec{grid-column:1/-1;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .nm{font-weight:700;letter-spacing:.03em}.xp{font-size:11px;color:var(--mute);white-space:nowrap}
@@ -173,7 +173,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 <div class="bar" id="simTabs"><button class="chip on" data-v="r">Polar Cache</button><button class="chip" data-v="b">Treasury</button><label class="smanim"><input type="checkbox" id="smAnim" checked> Wheel animations</label></div>
 <div id="smRoulette">
 <h2 class="smh">Polar Cache simulator</h2>
-<p>Slice sizes match the drop chances.</p>
+<p>Slice sizes match the drop chances. The tiny grey sliver is rounding in the listed numbers.</p>
 <div class="wheel"><canvas id="smC" width="880" height="880" aria-label="Weighted loot wheel"></canvas></div>
 <div id="smRes" aria-live="polite">Spin to open a cache</div>
 <div class="row"><button class="go" id="smSpin">Open 1</button><button data-n="10">Open 10</button><button data-n="100">Open 100</button><button data-n="1000">Open 1,000</button></div>
@@ -507,13 +507,12 @@ const groups={
 "0.48":"Handbasket"};
 const items=[];for(const p in groups)for(const n of groups[p].split("|"))items.push({n,p:+p});
 items.sort((a,b)=>a.n.localeCompare(b.n));
-// listed chances add up to a bit under 100%: spread the leftover over every item in proportion
-const SUM=items.reduce((s,i)=>s+i.p,0),K=100/SUM,ang=p=>p*K*Math.PI/50;
-const all=[...items];
+const rest=+(100-items.reduce((s,i)=>s+i.p,0)).toFixed(2);
+const all=[...items,{n:"Rounding gap",p:rest,x:true}];
 // interleave big and small slices around the wheel
 const big=all.filter(i=>i.p>=1),small=all.filter(i=>i.p<1),order=[],step=small.length/big.length;
 let k=0;big.forEach((b,i)=>{order.push(b);while(k<Math.round((i+1)*step))order.push(small[k++])});
-let a=0;order.forEach(i=>{i.a=a;a+=ang(i.p);i.e=a});
+let a=0;order.forEach(i=>{i.a=a;a+=i.p*Math.PI/50;i.e=a});
 
 const $=id=>document.getElementById(id),cv=$("smC"),g=cv.getContext("2d");
 const cols=["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"];
@@ -521,7 +520,7 @@ order.forEach((i,j)=>{i.c=i.x?"#77828f":i.p<1?(j%2?"#ff8a3d":"#c9520c"):cols[j%4
 let rot=0,busy=false,total=0,got={},hl=null,hlT=0,ps=[],pl=0,li=-1;
 function draw(t){
  g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);
- for(const i of order){const e=i.e;g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
+ for(const i of order){const e=i.a+i.p*Math.PI/50;g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
   if(i.p>=1.9){g.save();g.rotate((i.a+e)/2);g.fillStyle="#08121e";g.font="600 19px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillText(i.x?i.n:i.n.slice(0,18),415,0);g.restore()}}
  g.globalAlpha=1;
  if(hl){g.beginPath();g.moveTo(0,0);g.arc(0,0,424,hl.a,hl.e);g.closePath();g.lineWidth=8+5*Math.sin((t||0)/110);g.lineJoin="round";g.strokeStyle="#ffd24a";g.stroke()}
@@ -530,7 +529,7 @@ function draw(t){
 const wheelEl=cv.parentElement,tickCb=v=>wheelEl.style.setProperty("--tick",(v*-20)+"deg");
 function reveal(w,rare){if(!WFX.on)return;hl=w;hlT=performance.now();if(rare)WFX.burst(ps);const mine=w;(function f(t){if(hl!==mine)return;if(t-hlT>2400){hl=null;draw();return}draw(t);requestAnimationFrame(f)})(hlT)}
 function whirl(dur,cb){lock(true);hl=null;const from=rot,to=from+Math.PI*2*(3+Math.random()*2),t0=performance.now();(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,3));const ix=WFX.idx(order,rot);if(ix!==li){li=ix;WFX.flick(tickCb,.7)}draw(t);if(x<1)return requestAnimationFrame(f);cb();lock(false)})(t0)}
-function roll(){let r=Math.random()*SUM;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
+function roll(){let r=Math.random()*100;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
 function add(i){total++;got[i.n]=(got[i.n]||0)+1}
 const fmt=n=>n.toLocaleString("en-US");
 function loot(){
@@ -540,7 +539,7 @@ function loot(){
 function show(t,s){$("smRes").textContent=t;const m=document.createElement("small");m.textContent=s;$("smRes").append(m);if(t!=="Opening…")WFX.pop($("smRes"))}
 function lock(v){busy=v;document.querySelectorAll("#smRoulette button").forEach(b=>b.disabled=v)}
 $("smSpin").onclick=()=>{
- if(busy)return;lock(true);const w=roll(),mid=w.a+ang(w.p)/2*(.2+Math.random()*1.6);
+ if(busy)return;lock(true);const w=roll(),mid=w.a+w.p*Math.PI/100*(.2+Math.random()*1.6);
  const from=rot,T=Math.PI*2;let to=-Math.PI/2-mid;to+=T*(Math.ceil((from-to)/T)+5);
  const dur=WFX.on?4000:1,t0=performance.now();hl=null;
  show("Opening…"," ");
@@ -634,13 +633,62 @@ setInterval(tick,250);tick();
 (()=>{const KEY="rbmEdge",DEF="#e8620c";let E={on:true,c:DEF};
 try{Object.assign(E,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const r=document.documentElement;
-function apply(){r.style.setProperty("--edge",E.on?E.c:"var(--line)");r.style.setProperty("--edgew",E.on?"4px":"1px");
+function apply(){r.style.setProperty("--hl",E.c);r.style.setProperty("--edge",E.on?E.c:"var(--line)");r.style.setProperty("--edgew",E.on?"4px":"1px");
 $("edgeCol").value=E.c;$("edgeCol").disabled=!E.on;$("edgeOn").checked=E.on;
 try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
 $("edgeCol").oninput=e=>{E.c=e.target.value;apply()};
 $("edgeOn").onchange=e=>{E.on=e.target.checked;apply()};
 $("edgeReset").onclick=()=>{E.c=DEF;E.on=true;apply()};
 apply();})();
+/* ---- easter egg ---- */
+(()=>{let busy=false;
+const SEL="header h1,header .sub,.edgectl,nav .chip,.bar,.card,.sc,.al-card,.al-snd,.item,.sc-top,.wheel,#pgSim .smh,#pgSim h2,.act";
+const mk=(css,txt)=>{const d=document.createElement("div");d.style.cssText=css;if(txt!=null)d.textContent=txt;document.body.appendChild(d);return d};
+const toastCss="position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:10000;max-width:90vw;text-align:center;font:800 clamp(18px,3.6vw,32px) system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--hl,var(--acc));padding:10px 20px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35)";
+function boom(force){
+if(busy)return;
+if(!force&&matchMedia("(prefers-reduced-motion:reduce)").matches){busy=true;const t=mk(toastCss+";pointer-events:auto","Your device asks for less motion. ");const b=document.createElement("button");b.className="chip";b.textContent="Blow it up anyway 💥";b.style.marginLeft="8px";b.onclick=()=>{t.remove();busy=false;boom(true)};t.appendChild(b);setTimeout(()=>{if(t.isConnected){t.remove();busy=false}},6000);return}
+busy=true;const H=innerHeight,W=innerWidth,root=document.documentElement;
+const shield=mk("position:fixed;inset:0;z-index:9998");
+let els=[...document.querySelectorAll(SEL)].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<H});
+const set=new Set(els);els=els.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true}).slice(0,150);
+root.style.overflow="hidden";
+const toast=mk(toastCss,"⚠️ Structural integrity: 0%");
+const D=3000,anims=els.map(e=>{const r=e.getBoundingClientRect(),cx=r.left+r.width/2;
+const fx=(Math.random()-.5)*40,fy=H-r.bottom-Math.random()*70,rot=(Math.random()-.5)*50;
+const ex=(cx-W/2)*(1.2+Math.random()*1.6)+(Math.random()-.5)*300,ey=fy-(H*.3+Math.random()*H*.9);
+const fall=`translate(${fx}px,${fy}px) rotate(${rot}deg)`;
+const exp=`translate(${ex}px,${ey}px) rotate(${(Math.random()-.5)*1600}deg) scale(.15)`;
+const a=e.animate([
+{transform:"none",opacity:1,offset:0,easing:"cubic-bezier(.5,0,1,.6)"},
+{transform:fall,opacity:1,offset:.4},
+{transform:`translate(${fx}px,${fy}px) rotate(${rot+4}deg)`,offset:.45},
+{transform:`translate(${fx}px,${fy}px) rotate(${rot-4}deg)`,offset:.5},
+{transform:`translate(${fx}px,${fy}px) rotate(${rot+3}deg)`,offset:.54},
+{transform:fall,offset:.56,easing:"cubic-bezier(.1,.7,.3,1)"},
+{transform:exp,opacity:0,offset:1}],{duration:D,fill:"forwards"});
+return{e,a,exp}});
+setTimeout(()=>{toast.textContent="💥 BOOM";
+const fl=mk("position:fixed;inset:0;z-index:9999;background:radial-gradient(circle,#fff,var(--hl,#ff8a3d));pointer-events:none");
+fl.animate([{opacity:0},{opacity:.7,offset:.12},{opacity:0}],{duration:700}).onfinish=()=>fl.remove();
+const box=mk("position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden");
+const em=["💥","🔥","✨","⚙️","🔧","💣"];
+for(let i=0;i<70;i++){const p=document.createElement("span");p.textContent=em[i%6];p.style.cssText="position:absolute;left:50%;top:55%;font-size:"+(18+Math.random()*30)+"px";box.appendChild(p);
+const ang=Math.random()*Math.PI*2,d=150+Math.random()*Math.max(W,H)*.6;
+p.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) rotate(${Math.random()*720}deg) scale(1.1)`,opacity:0}],{duration:900+Math.random()*700,easing:"cubic-bezier(.1,.7,.3,1)",fill:"forwards"})}
+setTimeout(()=>box.remove(),1800)},D*.56);
+setTimeout(()=>{toast.textContent="🔧 …rebuilding";let n=els.length;
+const finish=()=>{if(--n>0)return;anims.forEach(x=>x.a.cancel());toast.remove();shield.remove();root.style.overflow="";busy=false};
+if(!n){toast.remove();shield.remove();root.style.overflow="";busy=false;return}
+anims.forEach(x=>{const b=x.e.animate([{transform:x.exp,opacity:0},{transform:"none",opacity:1}],{duration:900,delay:Math.random()*300,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});b.onfinish=()=>{b.cancel();finish()}})},D+500);
+}
+// trigger 1: click the "Tinkerer" in the title 5 times quickly
+let clicks=[];const sp=document.querySelector("header h1 span");
+sp&&sp.addEventListener("click",()=>{const n=Date.now();clicks=clicks.filter(t=>n-t<2500);clicks.push(n);if(clicks.length>=5){clicks=[];boom()}});
+// trigger 2: type "boom" anywhere outside a text field
+let buf="";document.addEventListener("keydown",e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-4);if(buf==="boom"){buf="";boom()}});
+window.__boom=boom;
+})();
 function show(p){
 const t=p==="scouts",tl=p==="talents",pl=p==="polar",sm=p==="sim",al=p==="alerts",sc=!t&&!tl&&!pl&&!sm&&!al;
 $("pgS").style.display=sc?"":"none";$("pgT").style.display=t?"":"none";$("pgTal").style.display=tl?"":"none";$("pgPL").style.display=pl?"":"none";$("pgSim").style.display=sm?"":"none";$("pgAl").style.display=al?"":"none";
