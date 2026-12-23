@@ -11,7 +11,21 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0f1114;--card:#191c21;--ink:#ecebe8;--mute:#8d9099;--line:#2a2e35;--acc:#ff7a1a;--accsoft:#3a2412;--add:#43d17f;--rep:#ff6b9b;--opt:#6f9cff}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 16px 8px;max-width:1200px;margin:auto}
+header{padding:18px 16px 8px;max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.edgectl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.edgectl .chip{padding:2px 9px;line-height:1.4}
+.edgectl input[type=color]{width:28px;height:28px;padding:0;border:2px solid var(--line);border-radius:50%;background:none;cursor:pointer;overflow:hidden}
+.edgectl input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.edgectl input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+.edgectl input[type=color]::-moz-color-swatch{border:none;border-radius:50%}
+.edgectl input[type=color]:disabled{opacity:.35;cursor:default}
+.sw{position:relative;display:inline-block;width:36px;height:20px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .15s}
+.sw i:before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:var(--add)}
+.sw input:checked+i:before{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
 h1{margin:0;font-size:22px;letter-spacing:.04em;text-transform:uppercase}h1 span{color:var(--acc)}
 .sub{color:var(--mute);font-size:13px;margin-top:2px}
 .wrap{max-width:1200px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 330px;gap:16px}
@@ -22,7 +36,7 @@ h1{margin:0;font-size:22px;letter-spacing:.04em;text-transform:uppercase}h1 span
 .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lbl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
 input[type=search]{flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-left:var(--edgew,4px) solid var(--edge,var(--acc));border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
 .card:hover{border-color:var(--acc)}.card.sel{background:var(--accsoft);outline:2px solid var(--acc)}
 .sec{grid-column:1/-1;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -45,7 +59,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .sc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .prog{font-size:13px;color:var(--mute)}.prog b{color:var(--acc)}
 .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.sc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-left:var(--edgew,4px) solid var(--edge,var(--acc));border-radius:10px;padding:12px}
 .sc.hvt{border-left-color:var(--rep)}.sc.done{opacity:.55}
 .sc h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .sc h3 small{font-size:11px;color:var(--mute);font-weight:400}
@@ -88,7 +102,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 #pgSim li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
 #pgAl .alwrap{max-width:900px;margin:0 auto}
 #pgAl .al-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-#pgAl .al-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px}
+#pgAl .al-card{background:var(--card);border:1px solid var(--line);border-left:var(--edgew,4px) solid var(--edge,var(--acc));border-radius:12px;padding:16px}
 #pgAl h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
 #pgAl h3 small{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:.02em;color:var(--mute);margin-top:2px}
 #pgAl .al-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
@@ -122,8 +136,9 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 </head>
 <body>
 <header>
-<h1>Schematic <span>Tinkerer</span></h1>
-<div class="sub">Filter by Cache Pool and category, tap a card to add it to your build.</div>
+<div><h1>Schematic <span>Tinkerer</span></h1>
+<div class="sub">Filter by Cache Pool and category, tap a card to add it to your build.</div></div>
+<div class="edgectl" title="Colour of the bar on the left edge of cards"><span>Accent bar</span><input type="color" id="edgeCol" value="#e8620c" aria-label="Accent bar colour"><label class="sw" title="Show or hide the accent bar"><input type="checkbox" id="edgeOn" checked aria-label="Show accent bar"><i></i></label><button class="chip" id="edgeReset" title="Reset to orange" aria-label="Reset accent colour">↺</button></div>
 </header>
 <nav><button class="chip on" id="tabS">Schematics</button><button class="chip" id="tabTal">Talents</button><button class="chip" id="tabT">Scouts</button><button class="chip" id="tabPL">Polar Light Event</button><button class="chip" id="tabSim">Polar Simulator</button><button class="chip" id="tabAl">Alerts</button></nav>
 <div class="wrap" id="pgS">
@@ -158,7 +173,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 <div class="bar" id="simTabs"><button class="chip on" data-v="r">Polar Cache</button><button class="chip" data-v="b">Treasury</button><label class="smanim"><input type="checkbox" id="smAnim" checked> Wheel animations</label></div>
 <div id="smRoulette">
 <h2 class="smh">Polar Cache simulator</h2>
-<p>Slice sizes match the drop chances. The tiny grey sliver is rounding in the listed numbers.</p>
+<p>Slice sizes match the drop chances.</p>
 <div class="wheel"><canvas id="smC" width="880" height="880" aria-label="Weighted loot wheel"></canvas></div>
 <div id="smRes" aria-live="polite">Spin to open a cache</div>
 <div class="row"><button class="go" id="smSpin">Open 1</button><button data-n="10">Open 10</button><button data-n="100">Open 100</button><button data-n="1000">Open 1,000</button></div>
@@ -469,8 +484,8 @@ function loot(){el("smPsum").textContent=count?count+" caches opened.":"Nothing 
 const lock=v=>{busy=v;btns.forEach(b=>b.disabled=v)};
 const setP=t=>{el("smPres").textContent=t;WFX.pop(el("smPres"))};
 btns.forEach(b=>b.onclick=()=>{
-if(b.id==="pvfx"){let n=1;while(!open().drops.includes("Blue Drone VFX"))n++;loot();el("smPres").textContent="Blue Drone VFX dropped after "+n+" more crates";return}
-if(b.id==="preset"){count=0;got={};miss={};loot();el("smPres").textContent="Cache #1 is next";return}
+if(b.id==="smPvfx"){let n=1;while(!open().drops.includes("Blue Drone VFX"))n++;loot();el("smPres").textContent="Blue Drone VFX dropped after "+n+" more crates";return}
+if(b.id==="smPreset"){count=0;got={};miss={};loot();el("smPres").textContent="Cache #1 is next";return}
 const n=+b.dataset.p;
 if(n>1){const bulk=()=>{const d=[];for(let i=0;i<n;i++)d.push(...open().drops);loot();const rare=d.filter(x=>sp.includes(x)||x.startsWith("Aces"));setP(rare.length+" special or Aces drops"+(n===4?": "+d.join(", "):""));if(rare.length&&WFX.on){hl=null;WFX.burst(ps);reveal(null,false)}};if(!WFX.on)return bulk();el("smPres").textContent="Opening "+n+"…";whirl(1000,bulk);return}
 lock(true);const o=open(),T=Math.PI*2,from=rot;let to=-Math.PI/2-(o.w.a+o.w.e)/2;to+=T*(Math.ceil((from-to)/T)+4);const t0=performance.now(),dur=WFX.on?3000:1;hl=null;el("smPres").textContent="Opening…";
@@ -492,12 +507,13 @@ const groups={
 "0.48":"Handbasket"};
 const items=[];for(const p in groups)for(const n of groups[p].split("|"))items.push({n,p:+p});
 items.sort((a,b)=>a.n.localeCompare(b.n));
-const rest=+(100-items.reduce((s,i)=>s+i.p,0)).toFixed(2);
-const all=[...items,{n:"Rounding gap",p:rest,x:true}];
+// listed chances add up to a bit under 100%: spread the leftover over every item in proportion
+const SUM=items.reduce((s,i)=>s+i.p,0),K=100/SUM,ang=p=>p*K*Math.PI/50;
+const all=[...items];
 // interleave big and small slices around the wheel
 const big=all.filter(i=>i.p>=1),small=all.filter(i=>i.p<1),order=[],step=small.length/big.length;
 let k=0;big.forEach((b,i)=>{order.push(b);while(k<Math.round((i+1)*step))order.push(small[k++])});
-let a=0;order.forEach(i=>{i.a=a;a+=i.p*Math.PI/50;i.e=a});
+let a=0;order.forEach(i=>{i.a=a;a+=ang(i.p);i.e=a});
 
 const $=id=>document.getElementById(id),cv=$("smC"),g=cv.getContext("2d");
 const cols=["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"];
@@ -505,7 +521,7 @@ order.forEach((i,j)=>{i.c=i.x?"#77828f":i.p<1?(j%2?"#ff8a3d":"#c9520c"):cols[j%4
 let rot=0,busy=false,total=0,got={},hl=null,hlT=0,ps=[],pl=0,li=-1;
 function draw(t){
  g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);
- for(const i of order){const e=i.a+i.p*Math.PI/50;g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
+ for(const i of order){const e=i.e;g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
   if(i.p>=1.9){g.save();g.rotate((i.a+e)/2);g.fillStyle="#08121e";g.font="600 19px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillText(i.x?i.n:i.n.slice(0,18),415,0);g.restore()}}
  g.globalAlpha=1;
  if(hl){g.beginPath();g.moveTo(0,0);g.arc(0,0,424,hl.a,hl.e);g.closePath();g.lineWidth=8+5*Math.sin((t||0)/110);g.lineJoin="round";g.strokeStyle="#ffd24a";g.stroke()}
@@ -514,7 +530,7 @@ function draw(t){
 const wheelEl=cv.parentElement,tickCb=v=>wheelEl.style.setProperty("--tick",(v*-20)+"deg");
 function reveal(w,rare){if(!WFX.on)return;hl=w;hlT=performance.now();if(rare)WFX.burst(ps);const mine=w;(function f(t){if(hl!==mine)return;if(t-hlT>2400){hl=null;draw();return}draw(t);requestAnimationFrame(f)})(hlT)}
 function whirl(dur,cb){lock(true);hl=null;const from=rot,to=from+Math.PI*2*(3+Math.random()*2),t0=performance.now();(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,3));const ix=WFX.idx(order,rot);if(ix!==li){li=ix;WFX.flick(tickCb,.7)}draw(t);if(x<1)return requestAnimationFrame(f);cb();lock(false)})(t0)}
-function roll(){let r=Math.random()*100;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
+function roll(){let r=Math.random()*SUM;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
 function add(i){total++;got[i.n]=(got[i.n]||0)+1}
 const fmt=n=>n.toLocaleString("en-US");
 function loot(){
@@ -524,7 +540,7 @@ function loot(){
 function show(t,s){$("smRes").textContent=t;const m=document.createElement("small");m.textContent=s;$("smRes").append(m);if(t!=="Opening…")WFX.pop($("smRes"))}
 function lock(v){busy=v;document.querySelectorAll("#smRoulette button").forEach(b=>b.disabled=v)}
 $("smSpin").onclick=()=>{
- if(busy)return;lock(true);const w=roll(),mid=w.a+w.p*Math.PI/100*(.2+Math.random()*1.6);
+ if(busy)return;lock(true);const w=roll(),mid=w.a+ang(w.p)/2*(.2+Math.random()*1.6);
  const from=rot,T=Math.PI*2;let to=-Math.PI/2-mid;to+=T*(Math.ceil((from-to)/T)+5);
  const dur=WFX.on?4000:1,t0=performance.now();hl=null;
  show("Opening…"," ");
@@ -614,6 +630,17 @@ $("alTb").onclick=()=>{test("bs");if(ctx){const b=newBus();SND.be(b,ctx.currentT
 document.addEventListener("pointerdown",()=>{if((S.sq!=null||S.bz)&&(!ctx||ctx.state!=="running")){audio();sched()}});
 setInterval(tick,250);tick();
 })();
+/* ---- accent bar customiser ---- */
+(()=>{const KEY="rbmEdge",DEF="#e8620c";let E={on:true,c:DEF};
+try{Object.assign(E,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const r=document.documentElement;
+function apply(){r.style.setProperty("--edge",E.on?E.c:"var(--line)");r.style.setProperty("--edgew",E.on?"4px":"1px");
+$("edgeCol").value=E.c;$("edgeCol").disabled=!E.on;$("edgeOn").checked=E.on;
+try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
+$("edgeCol").oninput=e=>{E.c=e.target.value;apply()};
+$("edgeOn").onchange=e=>{E.on=e.target.checked;apply()};
+$("edgeReset").onclick=()=>{E.c=DEF;E.on=true;apply()};
+apply();})();
 function show(p){
 const t=p==="scouts",tl=p==="talents",pl=p==="polar",sm=p==="sim",al=p==="alerts",sc=!t&&!tl&&!pl&&!sm&&!al;
 $("pgS").style.display=sc?"":"none";$("pgT").style.display=t?"":"none";$("pgTal").style.display=tl?"":"none";$("pgPL").style.display=pl?"":"none";$("pgSim").style.display=sm?"":"none";$("pgAl").style.display=al?"":"none";
