@@ -65,6 +65,46 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .pill{font-size:11px;line-height:1;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .pill.ex{background:var(--accsoft);border-color:transparent;color:var(--acc);font-weight:700}
 .card .nm{font-size:15px}
+#pgSim .smwrap{max-width:620px;margin:0 auto}
+#pgSim .smh{font-size:20px;margin:6px 0 0;letter-spacing:.04em;text-transform:uppercase}
+#pgSim h2{font-size:16px;margin:0 0 4px}
+#pgSim p{margin:6px 0;color:var(--mute)}
+#pgSim .wheel{position:relative;max-width:440px;margin:14px auto}
+#pgSim canvas{width:100%;display:block}
+#pgSim .wheel:before{content:"";position:absolute;top:-4px;left:calc(50% - 11px);border:11px solid transparent;border-top:24px solid var(--acc);z-index:1}
+#pgSim #smRes{text-align:center;font-size:20px;font-weight:700;min-height:58px;color:var(--ink)}
+#pgSim #smRes small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+#pgSim .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#pgSim .row button,#pgSim select{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#pgSim .row button{flex:1}
+#pgSim .row button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#pgSim .row button:disabled{opacity:.5;cursor:default}
+#pgSim select{width:100%}
+#pgSim section{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+#pgSim ol{padding:0;margin:8px 0;list-style:none;max-height:300px;overflow:auto}
+#pgSim li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+#pgAl .alwrap{max-width:900px;margin:0 auto}
+#pgAl .al-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+#pgAl .al-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px}
+#pgAl h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+#pgAl h3 small{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:.02em;color:var(--mute);margin-top:2px}
+#pgAl .al-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+#pgAl .al-time{font-size:56px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+#pgAl .al-time.soon{color:var(--acc)}
+#pgAl .al-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+#pgAl .al-bar i{display:block;height:100%;width:0;background:var(--acc)}
+#pgAl .al-msg{min-height:20px;margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--acc)}
+#pgAl .al-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#pgAl .alb{font:inherit;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#pgAl .alb.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#pgAl .alb:disabled{opacity:.5;cursor:default}
+#pgAl .al-chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+#pgAl .al-snd{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;font-size:13px;color:var(--mute)}
+#pgAl .al-snd label{display:flex;gap:8px;align-items:center}
+#pgAl .alnote{color:var(--mute);font-size:13px;margin:10px 0}
+@keyframes alpulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 8px var(--accsoft)}}
+#pgAl .al-card.pulse{animation:alpulse .8s ease-in-out 4}
+@media(prefers-reduced-motion:reduce){#pgAl .al-card.pulse{animation:none;background:var(--accsoft)}}
 .sc .fn{font-size:11px;line-height:1.4;color:var(--mute);margin:-2px 0 8px}
 .ob .nt{margin-left:auto;padding-left:10px;font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}
 .sc .sub{display:block;font-size:11px;font-weight:400;color:var(--mute);letter-spacing:.04em;text-transform:none;margin-top:1px}
@@ -82,7 +122,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 <h1>Schematic <span>Tinkerer</span></h1>
 <div class="sub">Filter by Cache Pool and category, tap a card to add it to your build.</div>
 </header>
-<nav><button class="chip on" id="tabS">Schematics</button><button class="chip" id="tabTal">Talents</button><button class="chip" id="tabT">Scouts</button><button class="chip" id="tabPL">Polar Light Event</button></nav>
+<nav><button class="chip on" id="tabS">Schematics</button><button class="chip" id="tabTal">Talents</button><button class="chip" id="tabT">Scouts</button><button class="chip" id="tabPL">Polar Light Event</button><button class="chip" id="tabSim">Polar Simulator</button><button class="chip" id="tabAl">Alerts</button></nav>
 <div class="wrap" id="pgS">
 <main>
 <div class="bar">
@@ -109,6 +149,72 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 <div class="bar" id="rowTs" style="display:none"><span class="lbl">Slot</span><div class="grp" id="ts"></div></div>
 <div class="bar"><span class="lbl">Status</span><div class="grp" id="td"></div></div>
 <div class="grid" id="tgrid"></div>
+</div>
+<div class="sc-wrap" id="pgSim" style="display:none">
+<div class="smwrap">
+<div class="bar" id="simTabs"><button class="chip on" data-v="r">Polar Cache</button><button class="chip" data-v="b">Treasury</button></div>
+<div id="smRoulette">
+<h2 class="smh">Polar Cache simulator</h2>
+<p>Slice sizes match the drop chances. The tiny grey sliver is rounding in the listed numbers.</p>
+<div class="wheel"><canvas id="smC" width="880" height="880" aria-label="Weighted loot wheel"></canvas></div>
+<div id="smRes" aria-live="polite">Spin to open a cache</div>
+<div class="row"><button class="go" id="smSpin">Open 1</button><button data-n="10">Open 10</button><button data-n="100">Open 100</button><button data-n="1000">Open 1,000</button></div>
+
+<section>
+<h2>Hunt one item</h2>
+<p>Pick what you want and open caches until it drops.</p>
+<select id="smPick" aria-label="Target item"></select>
+<p id="smOdds"></p>
+<div class="row"><button class="go" id="smHunt">Hunt it</button></div>
+<div id="smHuntOut" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Your loot</h2>
+<p id="smSum">Nothing opened yet.</p>
+<ol id="smLoot"></ol>
+<div class="row"><button id="smReset">Reset loot</button></div>
+</section>
+</div>
+<div id="smBounty" hidden>
+<section>
+<h2>Open the crates</h2>
+<p>Each crate spins one general exotic and rolls the other drops, with bad luck protection.</p>
+<div class="wheel"><canvas id="smPc" width="880" height="880" aria-label="Exotic wheel"></canvas></div>
+<div id="smPres" aria-live="polite" style="text-align:center;font-weight:700;min-height:70px">Cache #1 is next</div>
+<div class="row"><button class="go" data-p="1">Open next cache</button><button data-p="4">Open 4</button><button data-p="100">Open 100</button><button id="smPvfx">Until Blue Drone VFX</button><button id="smPreset">Reset</button></div>
+<p id="smPsum">Nothing opened yet.</p>
+<ol id="smPloot"></ol>
+</section>
+</div>
+</div>
+</div>
+<div class="sc-wrap" id="pgAl" style="display:none">
+<div class="alwrap">
+<p class="alnote" id="alNote" hidden>Tap anywhere on the page to turn the sound on.</p>
+<div class="al-grid">
+<div class="al-card" id="alSq">
+<h3>Enemy squads <small>every 4:00</small></h3>
+<div class="al-lbl" id="alSqL">Not running</div>
+<div class="al-time" id="alSqT">4:00</div>
+<div class="al-bar"><i id="alSqB"></i></div>
+<div class="al-msg" id="alSqM"></div>
+<div class="al-btns"><button class="alb pri" id="alSqGo">Start</button><button class="alb" id="alSqSync">Restart 4:00</button></div>
+<label class="al-chk"><input type="checkbox" id="alAutoSq" checked> Auto-loop: restart the 4:00 countdown after every spawn</label>
+</div>
+<div class="al-card" id="alBz">
+<h3>Blizzard <small>25:00 cooldown · 8:00 event</small></h3>
+<div class="al-lbl" id="alBzL">Not running</div>
+<div class="al-time" id="alBzT">25:00</div>
+<div class="al-bar"><i id="alBzB"></i></div>
+<div class="al-msg" id="alBzM"></div>
+<div class="al-btns"><button class="alb pri" id="alBzCd">Start 25:00 cooldown</button><button class="alb" id="alBzAct">Blizzard is active now</button><button class="alb" id="alBzStop">Stop</button></div>
+<label class="al-chk"><input type="checkbox" id="alAuto" checked> Auto-loop: start the next cooldown when the blizzard ends</label>
+</div>
+</div>
+<div class="al-snd"><label>Volume <input type="range" id="alVol" min="0" max="1" step="0.05"></label><button class="alb" id="alTs">Test squad beep</button><button class="alb" id="alTb">Test blizzard beeps</button></div>
+<p class="alnote">Squads: double high beep. Blizzard starting: three rising tones. Blizzard over: three falling tones. Timers keep running while you use other tabs, but keep this page open.</p>
+</div>
 </div>
 <div class="sc-wrap" id="pgPL" style="display:none">
 <div class="sc-top"><div class="prog" id="plProg"></div><div class="act" style="margin:0;display:flex;gap:6px;flex-wrap:wrap"><span class="grp" id="plF"></span><button class="chip" id="plReset">Reset progress</button></div></div>
@@ -330,17 +436,168 @@ if(c.checked){plDone.add(k);const sk=SYNC[k];if(sk&&!dn2.has(sk)){dn2.add(sk);sa
 savePL();renderPL()});
 }
 $("plReset").onclick=()=>{if(plDone.size&&confirm("Reset all Polar Light Event progress?")){plDone.clear();savePL();renderPL()}};
+/* ---- Polar simulator ---- */
+(()=>{
+const el=id=>document.getElementById(id);
+const pool="\"Tardigrade\" Armor System|Acosta's Go-Bag|Acosta's Kneepads|Agitator|Backfire|Beacon|Big Alejandro|Birdie's Quick Fix Pack|Bittersweet|Blacklisters*|Bloody Knuckles|Bluescreen|BTSU Datagloves|Bullet King|Busy Little Bee|Caduceus|Capacitor|Catharsis*|Centurion's Scabbard|Chameleon|Collector|Coyote's Mask|Diamondback|Doctor Home|Dodge City Gunslinger's Holster|Dread Edict*|Exodus Gloves|Fafnir|Harrier Pride|Imperial Dynasty|Investor|Iron Lung|Iron Will|Lady Death|Liberty|Mantis|Memento|Merciless|Mosquito|Nemesis|Nimble Holster|NinjaBike Messenger Backpack|NinjaBike Messenger Kneepads|Nurse's Kneepads|Overdogs|Overlord|Oxpecker|Pakhan|Pestilence|Provocator|Ridgeway's Pride|Rugged Gauntlets|Sacrum Imperium|Sawyer's Kneepads|Scorpio|Shocker Punch|Shroud|St. Elmo's Engine|Strega|Sweet Dreams|Tempest|The Chatterbox|Tinkerer|Underboss|Vile|Waveform".split("|").map(s=>({n:s.replace("*",""),w:s.endsWith("*")?2:1}));
+const total=pool.reduce((s,i)=>s+i.w,0),sp=["The Ravenous","Steel & Sons ACR","Vindicator","Prima Donna"],aces=["Backpack","Chest","Gloves","Holster","Kneepads","Mask"];
+let a=0;pool.forEach(i=>{i.a=a;a+=i.w/total*Math.PI*2;i.e=a});
+const g=el("smPc").getContext("2d"),btns=document.querySelectorAll("#smBounty button");
+let rot=0,count=0,got={},miss={};
+function draw(){g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);pool.forEach((i,j)=>{g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,i.e);g.fillStyle=i.w>1?"#ff8a3d":["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"][j%4];g.fill()});g.beginPath();g.arc(0,0,90,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore();g.fillStyle="#d9590f";g.beginPath();g.moveTo(420,0);g.lineTo(460,0);g.lineTo(440,45);g.fill()}
+const add=n=>got[n]=(got[n]||0)+1;
+const pity=(k,p=.1)=>{const hit=Math.random()<p*1.2**(miss[k]||0);miss[k]=hit?0:(miss[k]||0)+1;return hit};
+function open(){const c=count++%4;let r=Math.random()*total;const w=pool.find(i=>(r-=i.w)<0)||pool[0],drops=[w.n];if(pity("s"+c))drops.push(sp[c]);if(pity("a"+c))drops.push("Aces & Eights "+aces[Math.random()*6|0]);if(pity("k"+c,.05))drops.push("Weapon skins");if(pity("p"+c,.05))drops.push("Arm patch: "+["Coldblooded","Drifa","Krampus"][Math.random()*3|0]);if(pity("v"+c,.001))drops.push("Blue Drone VFX");drops.forEach(add);return{w,c,drops}}
+function loot(){el("smPsum").textContent=count?count+" caches opened.":"Nothing opened yet.";el("smPloot").replaceChildren(...Object.entries(got).sort((x,y)=>x[1]-y[1]).map(([n,c])=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("b");s.textContent=n;b.textContent="×"+c;li.append(s,b);return li}))}
+const lock=v=>btns.forEach(b=>b.disabled=v);
+btns.forEach(b=>b.onclick=()=>{
+if(b.id==="pvfx"){let n=1;while(!open().drops.includes("Blue Drone VFX"))n++;loot();el("smPres").textContent="Blue Drone VFX dropped after "+n+" more crates";return}
+if(b.id==="preset"){count=0;got={};miss={};loot();el("smPres").textContent="Cache #1 is next";return}
+const n=+b.dataset.p;
+if(n>1){const d=[];for(let i=0;i<n;i++)d.push(...open().drops);loot();const rare=d.filter(x=>sp.includes(x)||x.startsWith("Aces"));el("smPres").textContent=rare.length+" special or Aces drops"+(n===4?": "+d.join(", "):"");return}
+lock(true);const o=open(),T=Math.PI*2,from=rot;let to=-Math.PI/2-(o.w.a+o.w.e)/2;to+=T*(Math.ceil((from-to)/T)+4);const t0=performance.now(),dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:3000;el("smPres").textContent="Opening…";
+(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-(1-x)**4);draw();if(x<1)return requestAnimationFrame(f);loot();el("smPres").textContent="Cache #"+(o.c+1)+": "+o.drops.join(" + ");lock(false)})(t0)});
+draw();
+})();
+(()=>{
+const groups={
+"0.36":"\"Tardigrade\" Armor System|Acosta's Go-Bag|Acosta's Kneepads|Agitator|August|Backfire|Beacon|Big Alejandro|Bittersweet|Bloody Knuckles|Bluescreen|BTSU Datagloves|Bullet King|Busy Little Bee|Caduceus|Capacitor|Centurion's Scabbard|Chameleon|Collector|Coyote's Mask|Diamondback|Doctor Home|Dodge City Gunslinger's Holster|Eagle Bearer|Exodus Gloves|Fafnir|Forward Observer|Harrier Pride|Imperial Dynasty|Investor|Iron Lung|Iron Will|Lady Death|Liberty|Mantis|Memento|Merciless|Mosquito|Nemesis|Nimble Holster|NinjaBike Messenger Backpack|NinjaBike Messenger Kneepads|Nurse's Kneepads|Ouroboros|Overdogs|Overlord|Oxpecker|Pakhan|Pestilence|Regulus|Ridgeway's Pride|Rugged Gauntlets|Sacrum Imperium|Sarru|Sawyer's Kneepads|Scorpio|Shocker Punch|Shroud|St. Elmo's Engine|Strega|Sweet Dreams|The Bighorn|The Chatterbox|Vertigo|Vile|Waveform",
+"0.71":"Catharsis|Dread Edict",
+"10":"Gear Mod",
+"7":"Blizzard",
+"5":"Skill Mod",
+"1":"Prototype Blizzard|Prototype Gearset Item",
+"2.5":"Caretaker|Hunter-Killer|Huntsman|Lexington|Malinois|Shield Splinterer|Stack Broker|Turmoil",
+"2.4":"Bell Ringer|Chill Out|Festive Delivery|First Bloom|First Sight|Oh Carol|Quickstep|Slingshot|Snow Machine|The Harvest|The Sleigher",
+"1.9":"Lichtenberg|Rabid D50",
+"0.48":"Handbasket"};
+const items=[];for(const p in groups)for(const n of groups[p].split("|"))items.push({n,p:+p});
+items.sort((a,b)=>a.n.localeCompare(b.n));
+const rest=+(100-items.reduce((s,i)=>s+i.p,0)).toFixed(2);
+const all=[...items,{n:"Rounding gap",p:rest,x:true}];
+// interleave big and small slices around the wheel
+const big=all.filter(i=>i.p>=1),small=all.filter(i=>i.p<1),order=[],step=small.length/big.length;
+let k=0;big.forEach((b,i)=>{order.push(b);while(k<Math.round((i+1)*step))order.push(small[k++])});
+let a=0;order.forEach(i=>{i.a=a;a+=i.p*Math.PI/50});
+
+const $=id=>document.getElementById(id),cv=$("smC"),g=cv.getContext("2d");
+const cols=["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"];
+order.forEach((i,j)=>{i.c=i.x?"#77828f":i.p<1?(j%2?"#ff8a3d":"#c9520c"):cols[j%4]});
+let rot=0,busy=false,total=0,got={};
+function draw(){
+ g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);
+ for(const i of order){const e=i.a+i.p*Math.PI/50;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
+  if(i.p>=1.9){g.save();g.rotate((i.a+e)/2);g.fillStyle="#08121e";g.font="600 19px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillText(i.x?i.n:i.n.slice(0,18),415,0);g.restore()}}
+ g.beginPath();g.arc(0,0,70,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore()}
+function roll(){let r=Math.random()*100;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
+function add(i){total++;got[i.n]=(got[i.n]||0)+1}
+const fmt=n=>n.toLocaleString("en-US");
+function loot(){
+ const owned=items.filter(i=>got[i.n]).length;
+ $("smSum").textContent=total?`${fmt(total)} caches, ${owned} of ${items.length} listed items found.`:"Nothing opened yet.";
+ $("smLoot").replaceChildren(...all.filter(i=>got[i.n]).sort((x,y)=>x.p-y.p).map(i=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("b");s.textContent=`${i.n} (${i.p}%)`;b.textContent="×"+got[i.n];li.append(s,b);return li}))}
+function show(t,s){$("smRes").textContent=t;const m=document.createElement("small");m.textContent=s;$("smRes").append(m)}
+function lock(v){busy=v;document.querySelectorAll("#smRoulette button").forEach(b=>b.disabled=v)}
+$("smSpin").onclick=()=>{
+ if(busy)return;lock(true);const w=roll(),mid=w.a+w.p*Math.PI/100*(.2+Math.random()*1.6);
+ const from=rot,T=Math.PI*2;let to=-Math.PI/2-mid;to+=T*(Math.ceil((from-to)/T)+5);
+ const dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:4000,t0=performance.now();
+ show("Opening…"," ");
+ (function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,4));draw();
+  if(x<1)return requestAnimationFrame(f);add(w);loot();show(w.n,w.p+"% chance");lock(false)})(t0)};
+document.querySelectorAll("#smRoulette [data-n]").forEach(b=>b.onclick=()=>{
+ const n=+b.dataset.n;let best=null,rare=0;
+ for(let j=0;j<n;j++){const w=roll();add(w);if(!w.x){if(w.p<1)rare++;if(!best||w.p<best.p)best=w}}
+ loot();show(best?"Rarest: "+best.n:"Nothing from your list",`${fmt(n)} caches, ${rare} drops under 1%`)});
+items.forEach((i,j)=>$("smPick").add(new Option(`${i.n} (${i.p}%)`,j)));
+$("smPick").value=items.findIndex(i=>i.n==="Eagle Bearer");
+const need=(p,q)=>Math.ceil(Math.log(1-q)/Math.log(1-p/100));
+function odds(){const p=items[$("smPick").value].p;$("smOdds").textContent=`Half of players get it within ${need(p,.5)} caches. 1 in 10 still don’t have it after ${need(p,.9)}.`;$("smHuntOut").textContent=""}
+$("smPick").onchange=odds;
+$("smHunt").onclick=()=>{const t=items[$("smPick").value];let n=0,w;do{w=roll();add(w);n++}while(w.n!==t.n);loot();
+ const luck=(1-Math.pow(1-t.p/100,n))*100;
+ $("smHuntOut").textContent=`${t.n} dropped on cache ${fmt(n)}. ${luck<50?"Luckier":"Unluckier"} than usual: ${Math.round(luck)}% of players would have it by then.`};
+$("smReset").onclick=()=>{total=0;got={};loot();show("Spin to open a cache"," ")};
+draw();odds();
+
+})();
+document.querySelectorAll("#simTabs .chip").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#simTabs .chip").forEach(x=>x.classList.toggle("on",x===b));
+$("smRoulette").hidden=b.dataset.v!=="r";$("smBounty").hidden=b.dataset.v!=="b"});
+(()=>{
+const KEY="rbmAlerts",SQ=240000,CD=1500000,AC=480000,HZ=3*3600000;
+let S={sq:null,bz:null,auto:true,autoSq:true,vol:.7};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const baseTitle=document.title;let ctx=null,master=null,sqBus=null,bzBus=null,lastSched=0;
+function audio(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=S.vol;master.connect(ctx.destination)}
+if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(bus,f,at,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+o.connect(g);g.connect(bus);o.start(at);o.stop(at+dur+.05)}
+const SND={
+squad:(b,t)=>{tone(b,988,t,.16,.45,"square");tone(b,988,t+.26,.16,.45,"square")},
+bs:(b,t)=>[523,659,784].forEach((f,i)=>tone(b,f,t+i*.22,.4,.7,"triangle")),
+be:(b,t)=>[784,587,392].forEach((f,i)=>tone(b,f,t+i*.26,.5,.7,"sine"))};
+const newBus=()=>{const b=ctx.createGain();b.connect(master);return b};
+function schedSq(){if(sqBus){sqBus.disconnect();sqBus=null}if(!ctx||S.sq==null)return;sqBus=newBus();
+const now=Date.now();for(let t=S.sq;t<now+HZ;t+=SQ){if(t>now)SND.squad(sqBus,ctx.currentTime+(t-now)/1000);if(!S.autoSq)break}lastSched=now}
+function schedBz(){if(bzBus){bzBus.disconnect();bzBus=null}if(!ctx||!S.bz)return;bzBus=newBus();
+const now=Date.now();let m=S.bz.mode,t=S.bz.t;
+while(m&&t<now+HZ){if(t>now)SND[m==="cd"?"bs":"be"](bzBus,ctx.currentTime+(t-now)/1000);if(m==="cd"){m="act";t+=AC}else if(S.auto){m="cd";t+=CD}else m=null}lastSched=now}
+const sched=()=>{schedSq();schedBz()};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const timers={};
+function flashCard(card,msgEl,msg){const c=$(card);c.classList.remove("pulse");void c.offsetWidth;c.classList.add("pulse");$(msgEl).textContent=msg;
+clearTimeout(timers[card]);timers[card]=setTimeout(()=>{c.classList.remove("pulse");$(msgEl).textContent=""},8000)}
+function tick(){const now=Date.now();let ch=false;
+if(S.sq!=null)while(S.sq!=null&&now>=S.sq){const at=S.sq;S.sq=S.autoSq?S.sq+SQ:null;ch=true;if(now-at<10000)flashCard("alSq","alSqM","🔔 Squad spawning!")}
+while(S.bz&&now>=S.bz.t){const m=S.bz.mode,at=S.bz.t;ch=true;
+if(now-at<10000)flashCard("alBz","alBzM",m==="cd"?"❄️ Blizzard starting!":"✅ Blizzard over");
+if(m==="cd")S.bz={mode:"act",t:at+AC};else if(S.auto)S.bz={mode:"cd",t:at+CD};else S.bz=null}
+if(ch)save();
+if(ctx&&(S.sq!=null||S.bz)&&now-lastSched>1800000)sched();
+render(now)}
+function render(now){
+const run=S.sq!=null||S.bz,locked=run&&(!ctx||ctx.state!=="running");
+$("alNote").hidden=!locked;
+let sqT="4:00",bzT="25:00",parts=[];
+if(S.sq==null){$("alSqL").textContent="Not running";$("alSqT").textContent="4:00";$("alSqT").classList.remove("soon");$("alSqB").style.width="0";$("alSqGo").textContent="Start"}
+else{const r=S.sq-now;$("alSqL").textContent="Next squad in";$("alSqT").textContent=fmt(r);$("alSqT").classList.toggle("soon",r<=10000);$("alSqB").style.width=((1-r/SQ)*100)+"%";$("alSqGo").textContent="Stop";parts.push("S "+fmt(r))}
+if(!S.bz){$("alBzL").textContent="Not running";$("alBzT").textContent="25:00";$("alBzT").classList.remove("soon");$("alBzB").style.width="0"}
+else{const r=S.bz.t-now,cd=S.bz.mode==="cd";$("alBzL").textContent=cd?"Blizzard starts in":"Blizzard ends in";$("alBzT").textContent=fmt(r);$("alBzT").classList.toggle("soon",r<=10000);$("alBzB").style.width=((1-r/(cd?CD:AC))*100)+"%";parts.push((cd?"B ":"Blizzard ")+fmt(r))}
+$("alBzStop").disabled=!S.bz;
+document.title=parts.length?parts.join(" | ")+" · "+baseTitle:baseTitle}
+$("alSqGo").onclick=()=>{audio();S.sq=S.sq==null?Date.now()+SQ:null;save();schedSq();tick()};
+$("alSqSync").onclick=()=>{audio();S.sq=Date.now()+SQ;save();schedSq();tick()};
+$("alBzCd").onclick=()=>{audio();S.bz={mode:"cd",t:Date.now()+CD};save();schedBz();tick()};
+$("alBzAct").onclick=()=>{audio();S.bz={mode:"act",t:Date.now()+AC};save();schedBz();tick()};
+$("alBzStop").onclick=()=>{S.bz=null;save();schedBz();tick()};
+$("alAutoSq").checked=!!S.autoSq;
+$("alAutoSq").onchange=e=>{S.autoSq=e.target.checked;save();schedSq()};
+$("alAuto").checked=!!S.auto;
+$("alAuto").onchange=e=>{S.auto=e.target.checked;save();schedBz()};
+$("alVol").value=S.vol;
+$("alVol").oninput=e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol;save()};
+const test=k=>{if(!audio())return;const b=newBus();SND[k](b,ctx.currentTime+.05)};
+$("alTs").onclick=()=>test("squad");
+$("alTb").onclick=()=>{test("bs");if(ctx){const b=newBus();SND.be(b,ctx.currentTime+1.2)}};
+document.addEventListener("pointerdown",()=>{if((S.sq!=null||S.bz)&&(!ctx||ctx.state!=="running")){audio();sched()}});
+setInterval(tick,250);tick();
+})();
 function show(p){
-const t=p==="scouts",tl=p==="talents",pl=p==="polar",sc=!t&&!tl&&!pl;
-$("pgS").style.display=sc?"":"none";$("pgT").style.display=t?"":"none";$("pgTal").style.display=tl?"":"none";$("pgPL").style.display=pl?"":"none";
-$("tabS").classList.toggle("on",sc);$("tabT").classList.toggle("on",t);$("tabTal").classList.toggle("on",tl);$("tabPL").classList.toggle("on",pl);
+const t=p==="scouts",tl=p==="talents",pl=p==="polar",sm=p==="sim",al=p==="alerts",sc=!t&&!tl&&!pl&&!sm&&!al;
+$("pgS").style.display=sc?"":"none";$("pgT").style.display=t?"":"none";$("pgTal").style.display=tl?"":"none";$("pgPL").style.display=pl?"":"none";$("pgSim").style.display=sm?"":"none";$("pgAl").style.display=al?"":"none";
+$("tabS").classList.toggle("on",sc);$("tabT").classList.toggle("on",t);$("tabTal").classList.toggle("on",tl);$("tabPL").classList.toggle("on",pl);$("tabSim").classList.toggle("on",sm);$("tabAl").classList.toggle("on",al);
 if(t)renderSc();if(tl)renderTal();if(pl)renderPL();if(sc)render();
 }
 $("tabS").onclick=()=>{location.hash="";show("")};
 $("tabTal").onclick=()=>{location.hash="talents";show("talents")};
 $("tabT").onclick=()=>{location.hash="scouts";show("scouts")};
 $("tabPL").onclick=()=>{location.hash="polar";show("polar")};
-const pg=()=>({"#scouts":"scouts","#talents":"talents","#polar":"polar"}[location.hash]||"");
+$("tabSim").onclick=()=>{location.hash="sim";show("sim")};
+$("tabAl").onclick=()=>{location.hash="alerts";show("alerts")};
+const pg=()=>({"#scouts":"scouts","#talents":"talents","#polar":"polar","#sim":"sim","#alerts":"alerts"}[location.hash]||"");
 window.addEventListener("hashchange",()=>show(pg()));
 render();show(pg());
 </script>
