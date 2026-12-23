@@ -71,7 +71,10 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 #pgSim p{margin:6px 0;color:var(--mute)}
 #pgSim .wheel{position:relative;max-width:440px;margin:14px auto}
 #pgSim canvas{width:100%;display:block}
-#pgSim .wheel:before{content:"";position:absolute;top:-4px;left:calc(50% - 11px);border:11px solid transparent;border-top:24px solid var(--acc);z-index:1}
+#pgSim .wheel:before{content:"";position:absolute;top:-4px;left:calc(50% - 11px);border:11px solid transparent;border-top:24px solid var(--acc);z-index:1;transform-origin:50% 0;transform:rotate(var(--tick,0deg));transition:transform .06s}
+@keyframes smpop{0%{transform:scale(.9);opacity:.3}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+#pgSim .pop{animation:smpop .45s ease-out}
+#pgSim .smanim{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:13px;color:var(--mute);cursor:pointer}
 #pgSim #smRes{text-align:center;font-size:20px;font-weight:700;min-height:58px;color:var(--ink)}
 #pgSim #smRes small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 #pgSim .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -152,7 +155,7 @@ nav .chip{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 </div>
 <div class="sc-wrap" id="pgSim" style="display:none">
 <div class="smwrap">
-<div class="bar" id="simTabs"><button class="chip on" data-v="r">Polar Cache</button><button class="chip" data-v="b">Treasury</button></div>
+<div class="bar" id="simTabs"><button class="chip on" data-v="r">Polar Cache</button><button class="chip" data-v="b">Treasury</button><label class="smanim"><input type="checkbox" id="smAnim" checked> Wheel animations</label></div>
 <div id="smRoulette">
 <h2 class="smh">Polar Cache simulator</h2>
 <p>Slice sizes match the drop chances. The tiny grey sliver is rounding in the listed numbers.</p>
@@ -436,6 +439,14 @@ if(c.checked){plDone.add(k);const sk=SYNC[k];if(sk&&!dn2.has(sk)){dn2.add(sk);sa
 savePL();renderPL()});
 }
 $("plReset").onclick=()=>{if(plDone.size&&confirm("Reset all Polar Light Event progress?")){plDone.clear();savePL();renderPL()}};
+const WFX=(()=>{let on=true;try{on=localStorage.getItem("rbmSimAnim")!=="0"}catch(e){}
+return{get on(){return on},set(v){on=v;try{localStorage.setItem("rbmSimAnim",v?"1":"0")}catch(e){}},
+flick(cb,amp=1){cb(amp);setTimeout(()=>cb(0),70)},
+burst(ps){const c=["#ffd24a","#ff8a3d","#ffffff","#8fd0dc"];for(let i=0;i<48;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=3+Math.random()*7;ps.push({x:440,y:30,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:3+Math.random()*5,l:1.3,c:c[i%4]})}},
+parts(g,ps,dt){for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=.12*dt*60;p.l-=dt;if(p.l<=0){ps.splice(i,1);continue}g.globalAlpha=Math.min(1,p.l/.6);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.globalAlpha=1},
+idle(step){let last=performance.now();(function f(t){const dt=(t-last)/1000;if(dt>=1/30){last=t;if(on&&!document.hidden)step(dt)}requestAnimationFrame(f)})(last)},
+pop(e){if(!on)return;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")},
+idx(list,rot){const T=Math.PI*2,a=((-Math.PI/2-rot)%T+T)%T;for(let k=0;k<list.length;k++)if(a<list[k].e)return k;return list.length-1}};})();
 /* ---- Polar simulator ---- */
 (()=>{
 const el=id=>document.getElementById(id);
@@ -443,21 +454,29 @@ const pool="\"Tardigrade\" Armor System|Acosta's Go-Bag|Acosta's Kneepads|Agitat
 const total=pool.reduce((s,i)=>s+i.w,0),sp=["The Ravenous","Steel & Sons ACR","Vindicator","Prima Donna"],aces=["Backpack","Chest","Gloves","Holster","Kneepads","Mask"];
 let a=0;pool.forEach(i=>{i.a=a;a+=i.w/total*Math.PI*2;i.e=a});
 const g=el("smPc").getContext("2d"),btns=document.querySelectorAll("#smBounty button");
-let rot=0,count=0,got={},miss={};
-function draw(){g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);pool.forEach((i,j)=>{g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,i.e);g.fillStyle=i.w>1?"#ff8a3d":["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"][j%4];g.fill()});g.beginPath();g.arc(0,0,90,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore();g.fillStyle="#d9590f";g.beginPath();g.moveTo(420,0);g.lineTo(460,0);g.lineTo(440,45);g.fill()}
+let rot=0,count=0,got={},miss={},hl=null,hlT=0,tickAng=0,busy=false,ps=[],pl=0,li=-1;
+function draw(t){g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);pool.forEach((i,j)=>{g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,i.e);g.fillStyle=i.w>1?"#ff8a3d":["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"][j%4];g.fill()});g.globalAlpha=1;
+if(hl){g.beginPath();g.moveTo(0,0);g.arc(0,0,424,hl.a,hl.e);g.closePath();g.lineWidth=8+5*Math.sin((t||0)/110);g.lineJoin="round";g.strokeStyle="#ffd24a";g.stroke()}
+g.beginPath();g.arc(0,0,90,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore();
+g.save();g.translate(440,0);g.rotate(tickAng);g.translate(-440,0);g.fillStyle="#d9590f";g.beginPath();g.moveTo(420,0);g.lineTo(460,0);g.lineTo(440,45);g.fill();g.restore();
+const n=performance.now();if(ps.length)WFX.parts(g,ps,Math.min(.05,(n-pl)/1000));pl=n}
+function reveal(w,rare){if(!WFX.on)return;hl=w;hlT=performance.now();if(rare)WFX.burst(ps);const mine=w;(function f(t){if(hl!==mine)return;if(t-hlT>2400){hl=null;draw();return}draw(t);requestAnimationFrame(f)})(hlT)}
+function whirl(dur,cb){lock(true);hl=null;const from=rot,to=from+Math.PI*2*(3+Math.random()*2),t0=performance.now();(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-(1-x)**3);const ix=WFX.idx(pool,rot);if(ix!==li){li=ix;WFX.flick(v=>tickAng=v*-.3,.7)}draw(t);if(x<1)return requestAnimationFrame(f);cb();lock(false)})(t0)}
 const add=n=>got[n]=(got[n]||0)+1;
 const pity=(k,p=.1)=>{const hit=Math.random()<p*1.2**(miss[k]||0);miss[k]=hit?0:(miss[k]||0)+1;return hit};
 function open(){const c=count++%4;let r=Math.random()*total;const w=pool.find(i=>(r-=i.w)<0)||pool[0],drops=[w.n];if(pity("s"+c))drops.push(sp[c]);if(pity("a"+c))drops.push("Aces & Eights "+aces[Math.random()*6|0]);if(pity("k"+c,.05))drops.push("Weapon skins");if(pity("p"+c,.05))drops.push("Arm patch: "+["Coldblooded","Drifa","Krampus"][Math.random()*3|0]);if(pity("v"+c,.001))drops.push("Blue Drone VFX");drops.forEach(add);return{w,c,drops}}
 function loot(){el("smPsum").textContent=count?count+" caches opened.":"Nothing opened yet.";el("smPloot").replaceChildren(...Object.entries(got).sort((x,y)=>x[1]-y[1]).map(([n,c])=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("b");s.textContent=n;b.textContent="×"+c;li.append(s,b);return li}))}
-const lock=v=>btns.forEach(b=>b.disabled=v);
+const lock=v=>{busy=v;btns.forEach(b=>b.disabled=v)};
+const setP=t=>{el("smPres").textContent=t;WFX.pop(el("smPres"))};
 btns.forEach(b=>b.onclick=()=>{
 if(b.id==="pvfx"){let n=1;while(!open().drops.includes("Blue Drone VFX"))n++;loot();el("smPres").textContent="Blue Drone VFX dropped after "+n+" more crates";return}
 if(b.id==="preset"){count=0;got={};miss={};loot();el("smPres").textContent="Cache #1 is next";return}
 const n=+b.dataset.p;
-if(n>1){const d=[];for(let i=0;i<n;i++)d.push(...open().drops);loot();const rare=d.filter(x=>sp.includes(x)||x.startsWith("Aces"));el("smPres").textContent=rare.length+" special or Aces drops"+(n===4?": "+d.join(", "):"");return}
-lock(true);const o=open(),T=Math.PI*2,from=rot;let to=-Math.PI/2-(o.w.a+o.w.e)/2;to+=T*(Math.ceil((from-to)/T)+4);const t0=performance.now(),dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:3000;el("smPres").textContent="Opening…";
-(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-(1-x)**4);draw();if(x<1)return requestAnimationFrame(f);loot();el("smPres").textContent="Cache #"+(o.c+1)+": "+o.drops.join(" + ");lock(false)})(t0)});
+if(n>1){const bulk=()=>{const d=[];for(let i=0;i<n;i++)d.push(...open().drops);loot();const rare=d.filter(x=>sp.includes(x)||x.startsWith("Aces"));setP(rare.length+" special or Aces drops"+(n===4?": "+d.join(", "):""));if(rare.length&&WFX.on){hl=null;WFX.burst(ps);reveal(null,false)}};if(!WFX.on)return bulk();el("smPres").textContent="Opening "+n+"…";whirl(1000,bulk);return}
+lock(true);const o=open(),T=Math.PI*2,from=rot;let to=-Math.PI/2-(o.w.a+o.w.e)/2;to+=T*(Math.ceil((from-to)/T)+4);const t0=performance.now(),dur=WFX.on?3000:1;hl=null;el("smPres").textContent="Opening…";
+(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-(1-x)**4);if(WFX.on){const ix=WFX.idx(pool,rot);if(ix!==li){const amp=Math.abs(ix-li)>2?.3:1;li=ix;WFX.flick(v=>tickAng=v*-.35,amp)}}draw(t);if(x<1)return requestAnimationFrame(f);loot();setP("Cache #"+(o.c+1)+": "+o.drops.join(" + "));lock(false);reveal(o.w,o.drops.length>1)})(t0)});
 draw();
+WFX.idle(dt=>{if(busy||hl||!el("smPc").offsetParent)return;rot+=dt*.04;draw()});
 })();
 (()=>{
 const groups={
@@ -478,17 +497,23 @@ const all=[...items,{n:"Rounding gap",p:rest,x:true}];
 // interleave big and small slices around the wheel
 const big=all.filter(i=>i.p>=1),small=all.filter(i=>i.p<1),order=[],step=small.length/big.length;
 let k=0;big.forEach((b,i)=>{order.push(b);while(k<Math.round((i+1)*step))order.push(small[k++])});
-let a=0;order.forEach(i=>{i.a=a;a+=i.p*Math.PI/50});
+let a=0;order.forEach(i=>{i.a=a;a+=i.p*Math.PI/50;i.e=a});
 
 const $=id=>document.getElementById(id),cv=$("smC"),g=cv.getContext("2d");
 const cols=["#2b7bb9","#48a9c5","#8fd0dc","#1d5a85"];
 order.forEach((i,j)=>{i.c=i.x?"#77828f":i.p<1?(j%2?"#ff8a3d":"#c9520c"):cols[j%4]});
-let rot=0,busy=false,total=0,got={};
-function draw(){
+let rot=0,busy=false,total=0,got={},hl=null,hlT=0,ps=[],pl=0,li=-1;
+function draw(t){
  g.clearRect(0,0,880,880);g.save();g.translate(440,440);g.rotate(rot);
- for(const i of order){const e=i.a+i.p*Math.PI/50;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
+ for(const i of order){const e=i.a+i.p*Math.PI/50;g.globalAlpha=hl&&hl!==i?.35:1;g.beginPath();g.moveTo(0,0);g.arc(0,0,430,i.a,e);g.fillStyle=i.c;g.fill();
   if(i.p>=1.9){g.save();g.rotate((i.a+e)/2);g.fillStyle="#08121e";g.font="600 19px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillText(i.x?i.n:i.n.slice(0,18),415,0);g.restore()}}
- g.beginPath();g.arc(0,0,70,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore()}
+ g.globalAlpha=1;
+ if(hl){g.beginPath();g.moveTo(0,0);g.arc(0,0,424,hl.a,hl.e);g.closePath();g.lineWidth=8+5*Math.sin((t||0)/110);g.lineJoin="round";g.strokeStyle="#ffd24a";g.stroke()}
+ g.beginPath();g.arc(0,0,70,0,7);g.fillStyle="#e8f1f8";g.fill();g.restore();
+ const n=performance.now();if(ps.length)WFX.parts(g,ps,Math.min(.05,(n-pl)/1000));pl=n}
+const wheelEl=cv.parentElement,tickCb=v=>wheelEl.style.setProperty("--tick",(v*-20)+"deg");
+function reveal(w,rare){if(!WFX.on)return;hl=w;hlT=performance.now();if(rare)WFX.burst(ps);const mine=w;(function f(t){if(hl!==mine)return;if(t-hlT>2400){hl=null;draw();return}draw(t);requestAnimationFrame(f)})(hlT)}
+function whirl(dur,cb){lock(true);hl=null;const from=rot,to=from+Math.PI*2*(3+Math.random()*2),t0=performance.now();(function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,3));const ix=WFX.idx(order,rot);if(ix!==li){li=ix;WFX.flick(tickCb,.7)}draw(t);if(x<1)return requestAnimationFrame(f);cb();lock(false)})(t0)}
 function roll(){let r=Math.random()*100;for(const i of order){if((r-=i.p)<0)return i}return order[order.length-1]}
 function add(i){total++;got[i.n]=(got[i.n]||0)+1}
 const fmt=n=>n.toLocaleString("en-US");
@@ -496,19 +521,21 @@ function loot(){
  const owned=items.filter(i=>got[i.n]).length;
  $("smSum").textContent=total?`${fmt(total)} caches, ${owned} of ${items.length} listed items found.`:"Nothing opened yet.";
  $("smLoot").replaceChildren(...all.filter(i=>got[i.n]).sort((x,y)=>x.p-y.p).map(i=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("b");s.textContent=`${i.n} (${i.p}%)`;b.textContent="×"+got[i.n];li.append(s,b);return li}))}
-function show(t,s){$("smRes").textContent=t;const m=document.createElement("small");m.textContent=s;$("smRes").append(m)}
+function show(t,s){$("smRes").textContent=t;const m=document.createElement("small");m.textContent=s;$("smRes").append(m);if(t!=="Opening…")WFX.pop($("smRes"))}
 function lock(v){busy=v;document.querySelectorAll("#smRoulette button").forEach(b=>b.disabled=v)}
 $("smSpin").onclick=()=>{
  if(busy)return;lock(true);const w=roll(),mid=w.a+w.p*Math.PI/100*(.2+Math.random()*1.6);
  const from=rot,T=Math.PI*2;let to=-Math.PI/2-mid;to+=T*(Math.ceil((from-to)/T)+5);
- const dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:4000,t0=performance.now();
+ const dur=WFX.on?4000:1,t0=performance.now();hl=null;
  show("Opening…"," ");
- (function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,4));draw();
-  if(x<1)return requestAnimationFrame(f);add(w);loot();show(w.n,w.p+"% chance");lock(false)})(t0)};
+ (function f(t){const x=Math.max(0,Math.min(1,(t-t0)/dur));rot=from+(to-from)*(1-Math.pow(1-x,4));if(WFX.on){const ix=WFX.idx(order,rot);if(ix!==li){const amp=Math.abs(ix-li)>2?.3:1;li=ix;WFX.flick(tickCb,amp)}}draw(t);
+  if(x<1)return requestAnimationFrame(f);add(w);loot();show(w.n,w.p+"% chance");lock(false);reveal(w,w.p<1&&!w.x)})(t0)};
 document.querySelectorAll("#smRoulette [data-n]").forEach(b=>b.onclick=()=>{
- const n=+b.dataset.n;let best=null,rare=0;
+ if(busy)return;const n=+b.dataset.n;
+ const bulk=()=>{let best=null,rare=0;
  for(let j=0;j<n;j++){const w=roll();add(w);if(!w.x){if(w.p<1)rare++;if(!best||w.p<best.p)best=w}}
- loot();show(best?"Rarest: "+best.n:"Nothing from your list",`${fmt(n)} caches, ${rare} drops under 1%`)});
+ loot();show(best?"Rarest: "+best.n:"Nothing from your list",`${fmt(n)} caches, ${rare} drops under 1%`);if(best&&best.p<1&&WFX.on)reveal(best,true)};
+ if(!WFX.on)return bulk();show("Opening "+fmt(n)+"…"," ");whirl(1100,bulk)});
 items.forEach((i,j)=>$("smPick").add(new Option(`${i.n} (${i.p}%)`,j)));
 $("smPick").value=items.findIndex(i=>i.n==="Eagle Bearer");
 const need=(p,q)=>Math.ceil(Math.log(1-q)/Math.log(1-p/100));
@@ -519,8 +546,10 @@ $("smHunt").onclick=()=>{const t=items[$("smPick").value];let n=0,w;do{w=roll();
  $("smHuntOut").textContent=`${t.n} dropped on cache ${fmt(n)}. ${luck<50?"Luckier":"Unluckier"} than usual: ${Math.round(luck)}% of players would have it by then.`};
 $("smReset").onclick=()=>{total=0;got={};loot();show("Spin to open a cache"," ")};
 draw();odds();
+WFX.idle(dt=>{if(busy||hl||!cv.offsetParent)return;rot+=dt*.04;draw()});
 
 })();
+$("smAnim").checked=WFX.on;$("smAnim").onchange=e=>WFX.set(e.target.checked);
 document.querySelectorAll("#simTabs .chip").forEach(b=>b.onclick=()=>{
 document.querySelectorAll("#simTabs .chip").forEach(x=>x.classList.toggle("on",x===b));
 $("smRoulette").hidden=b.dataset.v!=="r";$("smBounty").hidden=b.dataset.v!=="b"});
